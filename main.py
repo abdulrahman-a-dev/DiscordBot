@@ -17,8 +17,10 @@ from nambot.compat import AppCommandsCompat, attach_tree_compat
 from nambot.music import MusicManager
 from nambot.storage import BotStorage
 
+BASE_DIR = Path(__file__).resolve().parent
+
 # Load environment variables
-load_dotenv()
+load_dotenv(BASE_DIR / ".env")
 TOKEN = os.getenv('DISCORD_TOKEN')
 MUSIC_BACKEND = os.getenv('MUSIC_BACKEND', 'auto').strip().lower() or 'auto'
 DEBUG_GUILD_ID = os.getenv('DEBUG_GUILD_ID', '').strip()
@@ -32,7 +34,7 @@ LAVALINK_JAR_PATH = os.getenv('LAVALINK_JAR_PATH', 'lavalink/Lavalink.jar').stri
 LAVALINK_LOG_PATH = os.getenv('LAVALINK_LOG_PATH', 'lavalink/lavalink.out').strip() or 'lavalink/lavalink.out'
 
 app_commands = AppCommandsCompat
-storage = BotStorage()
+storage = BotStorage(path=BASE_DIR / "nambot_data.json")
 bot_data = storage.data
 
 def save_data(data=None):
@@ -167,7 +169,7 @@ async def ensure_local_lavalink():
 
     jar_path = Path(LAVALINK_JAR_PATH)
     if not jar_path.is_absolute():
-        jar_path = Path.cwd() / jar_path
+        jar_path = BASE_DIR / jar_path
     jar_path = jar_path.resolve()
     if not jar_path.exists():
         startup_log(f"Auto-start Lavalink failed: jar not found at {jar_path}")
@@ -175,7 +177,7 @@ async def ensure_local_lavalink():
 
     log_path = Path(LAVALINK_LOG_PATH)
     if not log_path.is_absolute():
-        log_path = Path.cwd() / log_path
+        log_path = BASE_DIR / log_path
     log_path.parent.mkdir(parents=True, exist_ok=True)
 
     if local_lavalink_log_handle and not local_lavalink_log_handle.closed:

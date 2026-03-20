@@ -1,8 +1,10 @@
 import json
 import os
+from pathlib import Path
 
 
-DATA_FILE = "nambot_data.json"
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_FILE = BASE_DIR / "nambot_data.json"
 
 DEFAULT_BOT_DATA = {
     "guilds": {},
@@ -87,21 +89,23 @@ def merge_defaults(target, defaults):
 
 class BotStorage:
     def __init__(self, path=DATA_FILE):
-        self.path = path
+        self.path = Path(path)
         self.data = self.load_data()
         if merge_defaults(self.data, DEFAULT_BOT_DATA):
             self.save()
 
     def load_data(self):
-        if not os.path.exists(self.path):
-            with open(self.path, "w", encoding="utf-8") as file:
+        if not self.path.exists():
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open("w", encoding="utf-8") as file:
                 json.dump(DEFAULT_BOT_DATA, file, indent=4)
             return clone_default(DEFAULT_BOT_DATA)
-        with open(self.path, "r", encoding="utf-8") as file:
+        with self.path.open("r", encoding="utf-8") as file:
             return json.load(file)
 
     def save(self):
-        with open(self.path, "w", encoding="utf-8") as file:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("w", encoding="utf-8") as file:
             json.dump(self.data, file, indent=4)
 
     def get_guild_data(self, guild_id):
