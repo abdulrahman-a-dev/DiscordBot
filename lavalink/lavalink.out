@@ -386,3 +386,593 @@ WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
 2026-03-20T04:02:41.979+02:00  INFO 22392 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/7si13w9ki8cbarm8/players/1469425144056385559?noReplace=False, payload={"encodedTrack": "QAAAtgMAIkx1dmNhdCAtIEhlJ3MgTXkgTWFuIHtseXJpYyB2aWRlb30ABkx1dmNhdAAAAAAAA44oAAsyUk9udXlnX1liQQABACtodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PTJST251eWdfWWJBAQAwaHR0cHM6Ly9pLnl0aW1nLmNvbS92aS8yUk9udXlnX1liQS9tcWRlZmF1bHQuanBnAAAHeW91dHViZQAAAAAAAAAA", "paused": false}
 2026-03-20T04:02:47.509+02:00  INFO 22392 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : DELETE /v4/sessions/7si13w9ki8cbarm8/players/1469425144056385559
 2026-03-20T04:02:47.512+02:00  INFO 22392 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : DELETE /v4/sessions/7si13w9ki8cbarm8/players/1469425144056385559
+2026-03-20T18:08:43.581+02:00  INFO 7896 --- [Lavalink] [           main] lavalink.server.Launcher                 : Starting Launcher v4.2.2 using Java 25.0.2 with PID 7896 (D:\PersonalProjects\NamBot\DiscordBot\lavalink\Lavalink.jar started by dodog in D:\PersonalProjects\NamBot\DiscordBot\lavalink)
+2026-03-20T18:08:43.618+02:00  INFO 7896 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:08:44.239+02:00  INFO 7896 --- [Lavalink] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3d6bf653-92ea-3fde-943a-10b9f8cd696e
+2026-03-20T18:08:44.614+02:00  INFO 7896 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Found plugin 'youtube-plugin' version '1.18.0'
+2026-03-20T18:08:45.659+02:00  INFO 7896 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Loaded 'youtube-plugin-1.18.0.jar' (17 classes)
+2026-03-20T18:08:46.841+02:00  INFO 7896 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:08:46.890+02:00  INFO 7896 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 5.1 seconds (process running for 6.122)
+2026-03-20T18:08:48.002+02:00  INFO 7896 --- [Lavalink] [           main] lavalink.server.Launcher                 : 
+
+[32m       .  [31m _                  _ _       _    [32m__ _ _
+[32m      /\\ [31m| | __ ___   ____ _| (_)_ __ | | __[32m\ \ \ \
+[32m     ( ( )[31m| |/ _` \ \ / / _` | | | '_ \| |/ /[32m \ \ \ \
+[32m      \\/ [31m| | (_| |\ V / (_| | | | | | |   < [32m  ) ) ) )
+[32m       '  [31m|_|\__,_| \_/ \__,_|_|_|_| |_|_|\_\[32m / / / /
+[0m    =========================================[32m/_/_/_/[0m
+
+	Version:        4.2.2
+	Build time:     06.03.2026 23:24:16 UTC
+	Branch          HEAD
+	Commit:         e8503fd
+	Commit time:    06.03.2026 23:21:15 UTC
+	JVM:            25.0.2
+	Lavaplayer      2.2.6
+
+2026-03-20T18:08:48.021+02:00  INFO 7896 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:08:48.752+02:00  WARN 7896 --- [Lavalink] [           main] io.undertow.websockets.jsr               : UT026010: Buffer pool was not set on WebSocketDeploymentInfo, the default pool will be used
+2026-03-20T18:08:48.784+02:00  INFO 7896 --- [Lavalink] [           main] io.undertow.servlet                      : Initializing Spring embedded WebApplicationContext
+2026-03-20T18:08:48.784+02:00  INFO 7896 --- [Lavalink] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 756 ms
+2026-03-20T18:08:51.141+02:00  INFO 7896 --- [Lavalink] [           main] c.s.d.l.tools.GarbageCollectionMonitor   : GC monitoring enabled, reporting results every 2 minutes.
+2026-03-20T18:08:51.888+02:00  INFO 7896 --- [Lavalink] [           main] d.l.youtube.plugin.YoutubePluginLoader   : YouTube source initialised with clients: ANDROID_VR, ANDROID_MUSIC, WEB_EMBEDDED_PLAYER, WEB, MWEB, TVHTML5_SIMPLY 
+2026-03-20T18:08:51.895+02:00  WARN 7896 --- [Lavalink] [           main] l.server.config.SentryConfiguration      : Turning off sentry
+2026-03-20T18:08:52.121+02:00  INFO 7896 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : OS: WINDOWS, Arch: X86_64
+2026-03-20T18:08:52.121+02:00  INFO 7896 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : Enabling JDA-NAS
+2026-03-20T18:08:52.124+02:00  INFO 7896 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: loading with filter null
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sedmelluq.lava.common.natives.NativeLibraryLoader in an unnamed module (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/lava-common-2.2.6.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-03-20T18:08:52.136+02:00  INFO 7896 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: successfully loaded.
+2026-03-20T18:08:52.416+02:00  INFO 7896 --- [Lavalink] [           main] io.undertow                              : starting server: Undertow - 2.3.13.Final
+2026-03-20T18:08:52.423+02:00  INFO 7896 --- [Lavalink] [           main] org.xnio                                 : XNIO version 3.8.8.Final
+2026-03-20T18:08:52.430+02:00  INFO 7896 --- [Lavalink] [           main] org.xnio.nio                             : XNIO NIO Implementation Version 3.8.8.Final
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jboss.threads.JBossExecutors (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/jboss-threads-3.5.0.Final.jar!/)
+WARNING: Please consider reporting this to the maintainers of class org.jboss.threads.JBossExecutors
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+2026-03-20T18:08:52.563+02:00  INFO 7896 --- [Lavalink] [           main] org.jboss.threads                        : JBoss Threads version 3.5.0.Final
+2026-03-20T18:08:52.606+02:00  INFO 7896 --- [Lavalink] [           main] o.s.b.w.e.undertow.UndertowWebServer     : Undertow started on port 4000 (http) with context path '/'
+2026-03-20T18:08:52.925+02:00  INFO 7896 --- [Lavalink] [  XNIO-1 task-2] io.undertow.servlet                      : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-20T18:08:52.926+02:00  INFO 7896 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-20T18:08:52.929+02:00  INFO 7896 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-03-20T18:08:52.973+02:00  INFO 7896 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /version
+2026-03-20T18:08:52.977+02:00  INFO 7896 --- [Lavalink] [  XNIO-1 task-2] l.server.io.HandshakeInterceptorImpl     : Incoming connection from /127.0.0.1:50506
+2026-03-20T18:08:52.990+02:00  INFO 7896 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/websocket
+2026-03-20T18:08:53.023+02:00  INFO 7896 --- [Lavalink] [  XNIO-1 task-2] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: loading with filter null
+2026-03-20T18:08:53.052+02:00  INFO 7896 --- [Lavalink] [  XNIO-1 task-2] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: successfully loaded.
+2026-03-20T18:08:53.070+02:00  INFO 7896 --- [Lavalink] [  XNIO-1 task-2] lavalink.server.io.SocketServer          : Connection successfully established from Mafic/2.10.1
+2026-03-20T18:08:53.148+02:00  INFO 7896 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/ulptddi4i192iw4x, payload={"resuming": true, "timeout": 60}
+2026-03-20T18:08:53.189+02:00  INFO 7896 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/sessions/ulptddi4i192iw4x/players
+2026-03-20T18:08:53.618+02:00  INFO 7896 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:08:54.626+02:00  INFO 7896 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:08:54.634+02:00  INFO 7896 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 7.74 seconds (process running for 13.866)
+2026-03-20T18:08:54.634+02:00  INFO 7896 --- [Lavalink] [           main] lavalink.server.Launcher                 : Lavalink is ready to accept connections.
+2026-03-20T18:09:49.090+02:00  INFO 19868 --- [Lavalink] [           main] lavalink.server.Launcher                 : Starting Launcher v4.2.2 using Java 25.0.2 with PID 19868 (D:\PersonalProjects\NamBot\DiscordBot\lavalink\Lavalink.jar started by dodog in D:\PersonalProjects\NamBot\DiscordBot\lavalink)
+2026-03-20T18:09:49.093+02:00  INFO 19868 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:09:49.597+02:00  INFO 19868 --- [Lavalink] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3d6bf653-92ea-3fde-943a-10b9f8cd696e
+2026-03-20T18:09:49.921+02:00  INFO 19868 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Found plugin 'youtube-plugin' version '1.18.0'
+2026-03-20T18:09:50.816+02:00  INFO 19868 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Loaded 'youtube-plugin-1.18.0.jar' (17 classes)
+2026-03-20T18:09:51.985+02:00  INFO 19868 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:09:52.056+02:00  INFO 19868 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 4.416 seconds (process running for 4.899)
+2026-03-20T18:09:53.139+02:00  INFO 19868 --- [Lavalink] [           main] lavalink.server.Launcher                 : 
+
+[32m       .  [31m _                  _ _       _    [32m__ _ _
+[32m      /\\ [31m| | __ ___   ____ _| (_)_ __ | | __[32m\ \ \ \
+[32m     ( ( )[31m| |/ _` \ \ / / _` | | | '_ \| |/ /[32m \ \ \ \
+[32m      \\/ [31m| | (_| |\ V / (_| | | | | | |   < [32m  ) ) ) )
+[32m       '  [31m|_|\__,_| \_/ \__,_|_|_|_| |_|_|\_\[32m / / / /
+[0m    =========================================[32m/_/_/_/[0m
+
+	Version:        4.2.2
+	Build time:     06.03.2026 23:24:16 UTC
+	Branch          HEAD
+	Commit:         e8503fd
+	Commit time:    06.03.2026 23:21:15 UTC
+	JVM:            25.0.2
+	Lavaplayer      2.2.6
+
+2026-03-20T18:09:53.154+02:00  INFO 19868 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:09:53.696+02:00  WARN 19868 --- [Lavalink] [           main] io.undertow.websockets.jsr               : UT026010: Buffer pool was not set on WebSocketDeploymentInfo, the default pool will be used
+2026-03-20T18:09:53.719+02:00  INFO 19868 --- [Lavalink] [           main] io.undertow.servlet                      : Initializing Spring embedded WebApplicationContext
+2026-03-20T18:09:53.720+02:00  INFO 19868 --- [Lavalink] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 561 ms
+2026-03-20T18:09:54.876+02:00  INFO 19868 --- [Lavalink] [           main] c.s.d.l.tools.GarbageCollectionMonitor   : GC monitoring enabled, reporting results every 2 minutes.
+2026-03-20T18:09:55.482+02:00  INFO 19868 --- [Lavalink] [           main] d.l.youtube.plugin.YoutubePluginLoader   : YouTube source initialised with clients: ANDROID_VR, ANDROID_MUSIC, WEB_EMBEDDED_PLAYER, WEB, MWEB, TVHTML5_SIMPLY 
+2026-03-20T18:09:55.487+02:00  WARN 19868 --- [Lavalink] [           main] l.server.config.SentryConfiguration      : Turning off sentry
+2026-03-20T18:09:55.672+02:00  INFO 19868 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : OS: WINDOWS, Arch: X86_64
+2026-03-20T18:09:55.672+02:00  INFO 19868 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : Enabling JDA-NAS
+2026-03-20T18:09:55.676+02:00  INFO 19868 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: loading with filter null
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sedmelluq.lava.common.natives.NativeLibraryLoader in an unnamed module (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/lava-common-2.2.6.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-03-20T18:09:55.681+02:00  INFO 19868 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: successfully loaded.
+2026-03-20T18:09:55.957+02:00  INFO 19868 --- [Lavalink] [           main] io.undertow                              : starting server: Undertow - 2.3.13.Final
+2026-03-20T18:09:55.964+02:00  INFO 19868 --- [Lavalink] [           main] org.xnio                                 : XNIO version 3.8.8.Final
+2026-03-20T18:09:55.972+02:00  INFO 19868 --- [Lavalink] [           main] org.xnio.nio                             : XNIO NIO Implementation Version 3.8.8.Final
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jboss.threads.JBossExecutors (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/jboss-threads-3.5.0.Final.jar!/)
+WARNING: Please consider reporting this to the maintainers of class org.jboss.threads.JBossExecutors
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+2026-03-20T18:09:56.067+02:00  INFO 19868 --- [Lavalink] [           main] org.jboss.threads                        : JBoss Threads version 3.5.0.Final
+2026-03-20T18:09:56.111+02:00  INFO 19868 --- [Lavalink] [           main] o.s.b.w.e.undertow.UndertowWebServer     : Undertow started on port 8080 (http) with context path '/'
+2026-03-20T18:09:56.328+02:00  INFO 19868 --- [Lavalink] [  XNIO-1 task-2] io.undertow.servlet                      : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-20T18:09:56.328+02:00  INFO 19868 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-20T18:09:56.329+02:00  INFO 19868 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-03-20T18:09:56.377+02:00  INFO 19868 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /version
+2026-03-20T18:09:56.380+02:00  INFO 19868 --- [Lavalink] [  XNIO-1 task-3] l.server.io.HandshakeInterceptorImpl     : Incoming connection from /127.0.0.1:51711
+2026-03-20T18:09:56.393+02:00  INFO 19868 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : GET /v4/websocket
+2026-03-20T18:09:56.419+02:00  INFO 19868 --- [Lavalink] [  XNIO-1 task-3] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: loading with filter null
+2026-03-20T18:09:56.436+02:00  INFO 19868 --- [Lavalink] [  XNIO-1 task-3] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: successfully loaded.
+2026-03-20T18:09:56.449+02:00  INFO 19868 --- [Lavalink] [  XNIO-1 task-3] lavalink.server.io.SocketServer          : Connection successfully established from Mafic/2.10.1
+2026-03-20T18:09:56.498+02:00  INFO 19868 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/hubdkonvpivmnj0h, payload={"resuming": true, "timeout": 60}
+2026-03-20T18:09:56.518+02:00  INFO 19868 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : GET /v4/sessions/hubdkonvpivmnj0h/players
+2026-03-20T18:09:57.120+02:00  INFO 19868 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:09:58.129+02:00  INFO 19868 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:09:58.136+02:00  INFO 19868 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 6.075 seconds (process running for 10.978)
+2026-03-20T18:09:58.137+02:00  INFO 19868 --- [Lavalink] [           main] lavalink.server.Launcher                 : Lavalink is ready to accept connections.
+2026-03-20T18:10:29.881+02:00  INFO 16412 --- [Lavalink] [           main] lavalink.server.Launcher                 : Starting Launcher v4.2.2 using Java 25.0.2 with PID 16412 (D:\PersonalProjects\NamBot\DiscordBot\lavalink\Lavalink.jar started by dodog in D:\PersonalProjects\NamBot\DiscordBot\lavalink)
+2026-03-20T18:10:29.886+02:00  INFO 16412 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:10:30.398+02:00  INFO 16412 --- [Lavalink] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3d6bf653-92ea-3fde-943a-10b9f8cd696e
+2026-03-20T18:10:30.746+02:00  INFO 16412 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Found plugin 'youtube-plugin' version '1.18.0'
+2026-03-20T18:10:31.689+02:00  INFO 16412 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Loaded 'youtube-plugin-1.18.0.jar' (17 classes)
+2026-03-20T18:10:32.939+02:00  INFO 16412 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:10:32.992+02:00  INFO 16412 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 4.667 seconds (process running for 5.258)
+2026-03-20T18:10:34.063+02:00  INFO 16412 --- [Lavalink] [           main] lavalink.server.Launcher                 : 
+
+[32m       .  [31m _                  _ _       _    [32m__ _ _
+[32m      /\\ [31m| | __ ___   ____ _| (_)_ __ | | __[32m\ \ \ \
+[32m     ( ( )[31m| |/ _` \ \ / / _` | | | '_ \| |/ /[32m \ \ \ \
+[32m      \\/ [31m| | (_| |\ V / (_| | | | | | |   < [32m  ) ) ) )
+[32m       '  [31m|_|\__,_| \_/ \__,_|_|_|_| |_|_|\_\[32m / / / /
+[0m    =========================================[32m/_/_/_/[0m
+
+	Version:        4.2.2
+	Build time:     06.03.2026 23:24:16 UTC
+	Branch          HEAD
+	Commit:         e8503fd
+	Commit time:    06.03.2026 23:21:15 UTC
+	JVM:            25.0.2
+	Lavaplayer      2.2.6
+
+2026-03-20T18:10:34.096+02:00  INFO 16412 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:10:34.809+02:00  WARN 16412 --- [Lavalink] [           main] io.undertow.websockets.jsr               : UT026010: Buffer pool was not set on WebSocketDeploymentInfo, the default pool will be used
+2026-03-20T18:10:34.836+02:00  INFO 16412 --- [Lavalink] [           main] io.undertow.servlet                      : Initializing Spring embedded WebApplicationContext
+2026-03-20T18:10:34.836+02:00  INFO 16412 --- [Lavalink] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 736 ms
+2026-03-20T18:10:36.030+02:00  INFO 16412 --- [Lavalink] [           main] c.s.d.l.tools.GarbageCollectionMonitor   : GC monitoring enabled, reporting results every 2 minutes.
+2026-03-20T18:10:36.632+02:00  INFO 16412 --- [Lavalink] [           main] d.l.youtube.plugin.YoutubePluginLoader   : YouTube source initialised with clients: ANDROID_VR, ANDROID_MUSIC, WEB_EMBEDDED_PLAYER, WEB, MWEB, TVHTML5_SIMPLY 
+2026-03-20T18:10:36.639+02:00  WARN 16412 --- [Lavalink] [           main] l.server.config.SentryConfiguration      : Turning off sentry
+2026-03-20T18:10:36.870+02:00  INFO 16412 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : OS: WINDOWS, Arch: X86_64
+2026-03-20T18:10:36.870+02:00  INFO 16412 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : Enabling JDA-NAS
+2026-03-20T18:10:36.874+02:00  INFO 16412 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: loading with filter null
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sedmelluq.lava.common.natives.NativeLibraryLoader in an unnamed module (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/lava-common-2.2.6.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-03-20T18:10:36.880+02:00  INFO 16412 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: successfully loaded.
+2026-03-20T18:10:37.121+02:00  INFO 16412 --- [Lavalink] [           main] io.undertow                              : starting server: Undertow - 2.3.13.Final
+2026-03-20T18:10:37.129+02:00  INFO 16412 --- [Lavalink] [           main] org.xnio                                 : XNIO version 3.8.8.Final
+2026-03-20T18:10:37.138+02:00  INFO 16412 --- [Lavalink] [           main] org.xnio.nio                             : XNIO NIO Implementation Version 3.8.8.Final
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jboss.threads.JBossExecutors (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/jboss-threads-3.5.0.Final.jar!/)
+WARNING: Please consider reporting this to the maintainers of class org.jboss.threads.JBossExecutors
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+2026-03-20T18:10:37.256+02:00  INFO 16412 --- [Lavalink] [           main] org.jboss.threads                        : JBoss Threads version 3.5.0.Final
+2026-03-20T18:10:37.310+02:00  INFO 16412 --- [Lavalink] [           main] o.s.b.w.e.undertow.UndertowWebServer     : Undertow started on port 8080 (http) with context path '/'
+2026-03-20T18:10:37.410+02:00  INFO 16412 --- [Lavalink] [  XNIO-1 task-2] io.undertow.servlet                      : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-20T18:10:37.410+02:00  INFO 16412 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-20T18:10:37.412+02:00  INFO 16412 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-03-20T18:10:37.471+02:00  INFO 16412 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /version
+2026-03-20T18:10:37.474+02:00  INFO 16412 --- [Lavalink] [  XNIO-1 task-3] l.server.io.HandshakeInterceptorImpl     : Incoming connection from /127.0.0.1:51744
+2026-03-20T18:10:37.494+02:00  INFO 16412 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : GET /v4/websocket
+2026-03-20T18:10:37.554+02:00  INFO 16412 --- [Lavalink] [  XNIO-1 task-3] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: loading with filter null
+2026-03-20T18:10:37.572+02:00  INFO 16412 --- [Lavalink] [  XNIO-1 task-3] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: successfully loaded.
+2026-03-20T18:10:37.590+02:00  INFO 16412 --- [Lavalink] [  XNIO-1 task-3] lavalink.server.io.SocketServer          : Connection successfully established from Mafic/2.10.1
+2026-03-20T18:10:37.659+02:00  INFO 16412 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/3ragb26925x5blj1, payload={"resuming": true, "timeout": 60}
+2026-03-20T18:10:37.687+02:00  INFO 16412 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : GET /v4/sessions/3ragb26925x5blj1/players
+2026-03-20T18:10:38.315+02:00  INFO 16412 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:10:39.331+02:00  INFO 16412 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:10:39.342+02:00  INFO 16412 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 6.343 seconds (process running for 11.608)
+2026-03-20T18:10:39.343+02:00  INFO 16412 --- [Lavalink] [           main] lavalink.server.Launcher                 : Lavalink is ready to accept connections.
+2026-03-20T18:12:49.269+02:00  INFO 21908 --- [Lavalink] [           main] lavalink.server.Launcher                 : Starting Launcher v4.2.2 using Java 25.0.2 with PID 21908 (D:\PersonalProjects\NamBot\DiscordBot\lavalink\Lavalink.jar started by dodog in D:\PersonalProjects\NamBot\DiscordBot\lavalink)
+2026-03-20T18:12:49.273+02:00  INFO 21908 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:12:49.827+02:00  INFO 21908 --- [Lavalink] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3d6bf653-92ea-3fde-943a-10b9f8cd696e
+2026-03-20T18:12:50.202+02:00  INFO 21908 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Found plugin 'youtube-plugin' version '1.18.0'
+2026-03-20T18:12:51.130+02:00  INFO 21908 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Loaded 'youtube-plugin-1.18.0.jar' (17 classes)
+2026-03-20T18:12:52.356+02:00  INFO 21908 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:12:52.432+02:00  INFO 21908 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 4.724 seconds (process running for 5.215)
+2026-03-20T18:12:53.503+02:00  INFO 21908 --- [Lavalink] [           main] lavalink.server.Launcher                 : 
+
+[32m       .  [31m _                  _ _       _    [32m__ _ _
+[32m      /\\ [31m| | __ ___   ____ _| (_)_ __ | | __[32m\ \ \ \
+[32m     ( ( )[31m| |/ _` \ \ / / _` | | | '_ \| |/ /[32m \ \ \ \
+[32m      \\/ [31m| | (_| |\ V / (_| | | | | | |   < [32m  ) ) ) )
+[32m       '  [31m|_|\__,_| \_/ \__,_|_|_|_| |_|_|\_\[32m / / / /
+[0m    =========================================[32m/_/_/_/[0m
+
+	Version:        4.2.2
+	Build time:     06.03.2026 23:24:16 UTC
+	Branch          HEAD
+	Commit:         e8503fd
+	Commit time:    06.03.2026 23:21:15 UTC
+	JVM:            25.0.2
+	Lavaplayer      2.2.6
+
+2026-03-20T18:12:53.512+02:00  INFO 21908 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:12:54.127+02:00  WARN 21908 --- [Lavalink] [           main] io.undertow.websockets.jsr               : UT026010: Buffer pool was not set on WebSocketDeploymentInfo, the default pool will be used
+2026-03-20T18:12:54.157+02:00  INFO 21908 --- [Lavalink] [           main] io.undertow.servlet                      : Initializing Spring embedded WebApplicationContext
+2026-03-20T18:12:54.157+02:00  INFO 21908 --- [Lavalink] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 636 ms
+2026-03-20T18:12:55.353+02:00  INFO 21908 --- [Lavalink] [           main] c.s.d.l.tools.GarbageCollectionMonitor   : GC monitoring enabled, reporting results every 2 minutes.
+2026-03-20T18:12:56.094+02:00  INFO 21908 --- [Lavalink] [           main] d.l.youtube.plugin.YoutubePluginLoader   : YouTube source initialised with clients: ANDROID_VR, ANDROID_MUSIC, WEB_EMBEDDED_PLAYER, WEB, MWEB, TVHTML5_SIMPLY 
+2026-03-20T18:12:56.113+02:00  WARN 21908 --- [Lavalink] [           main] l.server.config.SentryConfiguration      : Turning off sentry
+2026-03-20T18:12:56.327+02:00  INFO 21908 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : OS: WINDOWS, Arch: X86_64
+2026-03-20T18:12:56.327+02:00  INFO 21908 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : Enabling JDA-NAS
+2026-03-20T18:12:56.330+02:00  INFO 21908 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: loading with filter null
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sedmelluq.lava.common.natives.NativeLibraryLoader in an unnamed module (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/lava-common-2.2.6.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-03-20T18:12:56.335+02:00  INFO 21908 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: successfully loaded.
+2026-03-20T18:12:56.614+02:00  INFO 21908 --- [Lavalink] [           main] io.undertow                              : starting server: Undertow - 2.3.13.Final
+2026-03-20T18:12:56.651+02:00  INFO 21908 --- [Lavalink] [           main] org.xnio                                 : XNIO version 3.8.8.Final
+2026-03-20T18:12:56.698+02:00  INFO 21908 --- [Lavalink] [           main] org.xnio.nio                             : XNIO NIO Implementation Version 3.8.8.Final
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jboss.threads.JBossExecutors (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/jboss-threads-3.5.0.Final.jar!/)
+WARNING: Please consider reporting this to the maintainers of class org.jboss.threads.JBossExecutors
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+2026-03-20T18:12:56.803+02:00  INFO 21908 --- [Lavalink] [           main] org.jboss.threads                        : JBoss Threads version 3.5.0.Final
+2026-03-20T18:12:56.847+02:00  INFO 21908 --- [Lavalink] [           main] o.s.b.w.e.undertow.UndertowWebServer     : Undertow started on port 8080 (http) with context path '/'
+2026-03-20T18:12:57.852+02:00  INFO 21908 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:12:57.886+02:00  INFO 21908 --- [Lavalink] [  XNIO-1 task-2] io.undertow.servlet                      : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-20T18:12:57.886+02:00  INFO 21908 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-20T18:12:57.888+02:00  INFO 21908 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-03-20T18:12:57.941+02:00  INFO 21908 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /version
+2026-03-20T18:12:57.966+02:00  INFO 21908 --- [Lavalink] [  XNIO-1 task-3] l.server.io.HandshakeInterceptorImpl     : Incoming connection from /127.0.0.1:63820
+2026-03-20T18:12:57.984+02:00  INFO 21908 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : GET /v4/websocket
+2026-03-20T18:12:58.018+02:00  INFO 21908 --- [Lavalink] [  XNIO-1 task-3] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: loading with filter null
+2026-03-20T18:12:58.037+02:00  INFO 21908 --- [Lavalink] [  XNIO-1 task-3] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: successfully loaded.
+2026-03-20T18:12:58.056+02:00  INFO 21908 --- [Lavalink] [  XNIO-1 task-3] lavalink.server.io.SocketServer          : Connection successfully established from Mafic/2.10.1
+2026-03-20T18:12:58.116+02:00  INFO 21908 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/i26bnyt9bvn5jf7w, payload={"resuming": true, "timeout": 60}
+2026-03-20T18:12:58.146+02:00  INFO 21908 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : GET /v4/sessions/i26bnyt9bvn5jf7w/players
+2026-03-20T18:12:58.856+02:00  INFO 21908 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:12:58.863+02:00  INFO 21908 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 6.424 seconds (process running for 11.646)
+2026-03-20T18:12:58.864+02:00  INFO 21908 --- [Lavalink] [           main] lavalink.server.Launcher                 : Lavalink is ready to accept connections.
+2026-03-20T18:36:58.264+02:00  INFO 23088 --- [Lavalink] [           main] lavalink.server.Launcher                 : Starting Launcher v4.2.2 using Java 25.0.2 with PID 23088 (D:\PersonalProjects\NamBot\DiscordBot\lavalink\Lavalink.jar started by dodog in D:\PersonalProjects\NamBot\DiscordBot\lavalink)
+2026-03-20T18:36:58.267+02:00  INFO 23088 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:36:58.761+02:00  INFO 23088 --- [Lavalink] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3d6bf653-92ea-3fde-943a-10b9f8cd696e
+2026-03-20T18:36:59.090+02:00  INFO 23088 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Found plugin 'youtube-plugin' version '1.18.0'
+2026-03-20T18:37:00.071+02:00  INFO 23088 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Loaded 'youtube-plugin-1.18.0.jar' (17 classes)
+2026-03-20T18:37:01.251+02:00  INFO 23088 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:37:01.295+02:00  INFO 23088 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 4.499 seconds (process running for 4.958)
+2026-03-20T18:37:02.359+02:00  INFO 23088 --- [Lavalink] [           main] lavalink.server.Launcher                 : 
+
+[32m       .  [31m _                  _ _       _    [32m__ _ _
+[32m      /\\ [31m| | __ ___   ____ _| (_)_ __ | | __[32m\ \ \ \
+[32m     ( ( )[31m| |/ _` \ \ / / _` | | | '_ \| |/ /[32m \ \ \ \
+[32m      \\/ [31m| | (_| |\ V / (_| | | | | | |   < [32m  ) ) ) )
+[32m       '  [31m|_|\__,_| \_/ \__,_|_|_|_| |_|_|\_\[32m / / / /
+[0m    =========================================[32m/_/_/_/[0m
+
+	Version:        4.2.2
+	Build time:     06.03.2026 23:24:16 UTC
+	Branch          HEAD
+	Commit:         e8503fd
+	Commit time:    06.03.2026 23:21:15 UTC
+	JVM:            25.0.2
+	Lavaplayer      2.2.6
+
+2026-03-20T18:37:02.370+02:00  INFO 23088 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:37:02.936+02:00  WARN 23088 --- [Lavalink] [           main] io.undertow.websockets.jsr               : UT026010: Buffer pool was not set on WebSocketDeploymentInfo, the default pool will be used
+2026-03-20T18:37:02.960+02:00  INFO 23088 --- [Lavalink] [           main] io.undertow.servlet                      : Initializing Spring embedded WebApplicationContext
+2026-03-20T18:37:02.960+02:00  INFO 23088 --- [Lavalink] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 587 ms
+2026-03-20T18:37:04.072+02:00  INFO 23088 --- [Lavalink] [           main] c.s.d.l.tools.GarbageCollectionMonitor   : GC monitoring enabled, reporting results every 2 minutes.
+2026-03-20T18:37:04.768+02:00  INFO 23088 --- [Lavalink] [           main] d.l.youtube.plugin.YoutubePluginLoader   : YouTube source initialised with clients: ANDROID_VR, ANDROID_MUSIC, WEB_EMBEDDED_PLAYER, WEB, MWEB, TVHTML5_SIMPLY 
+2026-03-20T18:37:04.774+02:00  WARN 23088 --- [Lavalink] [           main] l.server.config.SentryConfiguration      : Turning off sentry
+2026-03-20T18:37:04.941+02:00  INFO 23088 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : OS: WINDOWS, Arch: X86_64
+2026-03-20T18:37:04.941+02:00  INFO 23088 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : Enabling JDA-NAS
+2026-03-20T18:37:04.944+02:00  INFO 23088 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: loading with filter null
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sedmelluq.lava.common.natives.NativeLibraryLoader in an unnamed module (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/lava-common-2.2.6.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-03-20T18:37:04.949+02:00  INFO 23088 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: successfully loaded.
+2026-03-20T18:37:05.190+02:00  INFO 23088 --- [Lavalink] [           main] io.undertow                              : starting server: Undertow - 2.3.13.Final
+2026-03-20T18:37:05.198+02:00  INFO 23088 --- [Lavalink] [           main] org.xnio                                 : XNIO version 3.8.8.Final
+2026-03-20T18:37:05.205+02:00  INFO 23088 --- [Lavalink] [           main] org.xnio.nio                             : XNIO NIO Implementation Version 3.8.8.Final
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jboss.threads.JBossExecutors (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/jboss-threads-3.5.0.Final.jar!/)
+WARNING: Please consider reporting this to the maintainers of class org.jboss.threads.JBossExecutors
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+2026-03-20T18:37:05.292+02:00  INFO 23088 --- [Lavalink] [           main] org.jboss.threads                        : JBoss Threads version 3.5.0.Final
+2026-03-20T18:37:05.341+02:00  INFO 23088 --- [Lavalink] [           main] o.s.b.w.e.undertow.UndertowWebServer     : Undertow started on port 8080 (http) with context path '/'
+2026-03-20T18:37:05.483+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] io.undertow.servlet                      : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-20T18:37:05.483+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-20T18:37:05.491+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 6 ms
+2026-03-20T18:37:05.637+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /version
+2026-03-20T18:37:05.640+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] l.server.io.HandshakeInterceptorImpl     : Incoming connection from /127.0.0.1:62908
+2026-03-20T18:37:05.654+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/websocket
+2026-03-20T18:37:05.679+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: loading with filter null
+2026-03-20T18:37:05.698+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: successfully loaded.
+2026-03-20T18:37:05.718+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] lavalink.server.io.SocketServer          : Connection successfully established from Mafic/2.10.1
+2026-03-20T18:37:05.787+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/h09c451rtiytbi98, payload={"resuming": true, "timeout": 60}
+2026-03-20T18:37:05.816+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/sessions/h09c451rtiytbi98/players
+2026-03-20T18:37:06.344+02:00  INFO 23088 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:37:07.348+02:00  INFO 23088 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:37:07.354+02:00  INFO 23088 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 6.053 seconds (process running for 11.017)
+2026-03-20T18:37:07.354+02:00  INFO 23088 --- [Lavalink] [           main] lavalink.server.Launcher                 : Lavalink is ready to accept connections.
+2026-03-20T18:38:09.164+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/h09c451rtiytbi98/players/1469425144056385559, payload={"voice": {"sessionId": "3e14e9d5b53a38411a52837bb776f73d", "endpoint": "c-mxp05-31ca856e.discord.media:8443", "token": "7b3e28d20f609196", "channelId": "1482139648233967626"}}
+2026-03-20T18:38:09.267+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] l.server.player.AudioLoaderRestHandler   : Got request to load for identifier "ytsearch:never gona give you up"
+2026-03-20T18:38:09.850+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] d.l.y.http.YoutubeAccessTokenTracker     : Updating YouTube visitor id succeeded, new one is Cgs1OE9fOHRkYnRUZyjx7_XNBjIKCgJBTBIEGgAgTToMCAEg5-TyzZL-3d5p, next update will be after 600 seconds.
+2026-03-20T18:38:10.500+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] l.server.player.AudioLoaderRestHandler   : Loaded playlist Search results for: never gona give you up
+2026-03-20T18:38:10.514+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/loadtracks?identifier=ytsearch:never+gona+give+you+up
+2026-03-20T18:38:10.527+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/h09c451rtiytbi98/players/1469425144056385559?noReplace=False, payload={"encodedTrack": "QAAA3QMARFJpY2sgQXN0bGV5IC0gTmV2ZXIgR29ubmEgR2l2ZSBZb3UgVXAgKE9mZmljaWFsIFZpZGVvKSAoNEsgUmVtYXN0ZXIpAAtSaWNrIEFzdGxleQAAAAAAA0PwAAtkUXc0dzlXZ1hjUQABACtodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PWRRdzR3OVdnWGNRAQAwaHR0cHM6Ly9pLnl0aW1nLmNvbS92aS9kUXc0dzlXZ1hjUS9tcWRlZmF1bHQuanBnAAAHeW91dHViZQAAAAAAAAAA", "paused": false}
+2026-03-20T18:38:26.770+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : DELETE /v4/sessions/h09c451rtiytbi98/players/1469425144056385559
+2026-03-20T18:38:26.777+02:00  INFO 23088 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : DELETE /v4/sessions/h09c451rtiytbi98/players/1469425144056385559
+2026-03-20T18:39:40.226+02:00  INFO 1352 --- [Lavalink] [           main] lavalink.server.Launcher                 : Starting Launcher v4.2.2 using Java 25.0.2 with PID 1352 (D:\PersonalProjects\NamBot\DiscordBot\lavalink\Lavalink.jar started by dodog in D:\PersonalProjects\NamBot\DiscordBot\lavalink)
+2026-03-20T18:39:40.229+02:00  INFO 1352 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:39:40.723+02:00  INFO 1352 --- [Lavalink] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3d6bf653-92ea-3fde-943a-10b9f8cd696e
+2026-03-20T18:39:41.041+02:00  INFO 1352 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Found plugin 'youtube-plugin' version '1.18.0'
+2026-03-20T18:39:41.891+02:00  INFO 1352 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Loaded 'youtube-plugin-1.18.0.jar' (17 classes)
+2026-03-20T18:39:43.113+02:00  INFO 1352 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:39:43.164+02:00  INFO 1352 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 4.409 seconds (process running for 4.864)
+2026-03-20T18:39:44.243+02:00  INFO 1352 --- [Lavalink] [           main] lavalink.server.Launcher                 : 
+
+[32m       .  [31m _                  _ _       _    [32m__ _ _
+[32m      /\\ [31m| | __ ___   ____ _| (_)_ __ | | __[32m\ \ \ \
+[32m     ( ( )[31m| |/ _` \ \ / / _` | | | '_ \| |/ /[32m \ \ \ \
+[32m      \\/ [31m| | (_| |\ V / (_| | | | | | |   < [32m  ) ) ) )
+[32m       '  [31m|_|\__,_| \_/ \__,_|_|_|_| |_|_|\_\[32m / / / /
+[0m    =========================================[32m/_/_/_/[0m
+
+	Version:        4.2.2
+	Build time:     06.03.2026 23:24:16 UTC
+	Branch          HEAD
+	Commit:         e8503fd
+	Commit time:    06.03.2026 23:21:15 UTC
+	JVM:            25.0.2
+	Lavaplayer      2.2.6
+
+2026-03-20T18:39:44.255+02:00  INFO 1352 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:39:44.835+02:00  WARN 1352 --- [Lavalink] [           main] io.undertow.websockets.jsr               : UT026010: Buffer pool was not set on WebSocketDeploymentInfo, the default pool will be used
+2026-03-20T18:39:44.852+02:00  INFO 1352 --- [Lavalink] [           main] io.undertow.servlet                      : Initializing Spring embedded WebApplicationContext
+2026-03-20T18:39:44.852+02:00  INFO 1352 --- [Lavalink] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 592 ms
+2026-03-20T18:39:46.135+02:00  INFO 1352 --- [Lavalink] [           main] c.s.d.l.tools.GarbageCollectionMonitor   : GC monitoring enabled, reporting results every 2 minutes.
+2026-03-20T18:39:46.866+02:00  INFO 1352 --- [Lavalink] [           main] d.l.youtube.plugin.YoutubePluginLoader   : YouTube source initialised with clients: ANDROID_VR, ANDROID_MUSIC, WEB_EMBEDDED_PLAYER, WEB, MWEB, TVHTML5_SIMPLY 
+2026-03-20T18:39:46.874+02:00  WARN 1352 --- [Lavalink] [           main] l.server.config.SentryConfiguration      : Turning off sentry
+2026-03-20T18:39:47.077+02:00  INFO 1352 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : OS: WINDOWS, Arch: X86_64
+2026-03-20T18:39:47.078+02:00  INFO 1352 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : Enabling JDA-NAS
+2026-03-20T18:39:47.080+02:00  INFO 1352 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: loading with filter null
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sedmelluq.lava.common.natives.NativeLibraryLoader in an unnamed module (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/lava-common-2.2.6.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-03-20T18:39:47.086+02:00  INFO 1352 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: successfully loaded.
+2026-03-20T18:39:47.312+02:00  INFO 1352 --- [Lavalink] [           main] io.undertow                              : starting server: Undertow - 2.3.13.Final
+2026-03-20T18:39:47.320+02:00  INFO 1352 --- [Lavalink] [           main] org.xnio                                 : XNIO version 3.8.8.Final
+2026-03-20T18:39:47.329+02:00  INFO 1352 --- [Lavalink] [           main] org.xnio.nio                             : XNIO NIO Implementation Version 3.8.8.Final
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jboss.threads.JBossExecutors (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/jboss-threads-3.5.0.Final.jar!/)
+WARNING: Please consider reporting this to the maintainers of class org.jboss.threads.JBossExecutors
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+2026-03-20T18:39:47.421+02:00  INFO 1352 --- [Lavalink] [           main] org.jboss.threads                        : JBoss Threads version 3.5.0.Final
+2026-03-20T18:39:47.483+02:00  INFO 1352 --- [Lavalink] [           main] o.s.b.w.e.undertow.UndertowWebServer     : Undertow started on port 8080 (http) with context path '/'
+2026-03-20T18:39:47.976+02:00  INFO 1352 --- [Lavalink] [  XNIO-1 task-2] io.undertow.servlet                      : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-20T18:39:47.977+02:00  INFO 1352 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-20T18:39:47.979+02:00  INFO 1352 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-03-20T18:39:48.042+02:00  INFO 1352 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /version
+2026-03-20T18:39:48.046+02:00  INFO 1352 --- [Lavalink] [  XNIO-1 task-3] l.server.io.HandshakeInterceptorImpl     : Incoming connection from /127.0.0.1:58142
+2026-03-20T18:39:48.062+02:00  INFO 1352 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : GET /v4/websocket
+2026-03-20T18:39:48.088+02:00  INFO 1352 --- [Lavalink] [  XNIO-1 task-3] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: loading with filter null
+2026-03-20T18:39:48.105+02:00  INFO 1352 --- [Lavalink] [  XNIO-1 task-3] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: successfully loaded.
+2026-03-20T18:39:48.122+02:00  INFO 1352 --- [Lavalink] [  XNIO-1 task-3] lavalink.server.io.SocketServer          : Connection successfully established from Mafic/2.10.1
+2026-03-20T18:39:48.187+02:00  INFO 1352 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/t2xj1d8y1infg7to, payload={"resuming": true, "timeout": 60}
+2026-03-20T18:39:48.210+02:00  INFO 1352 --- [Lavalink] [  XNIO-1 task-3] l.server.io.RequestLoggingFilter         : GET /v4/sessions/t2xj1d8y1infg7to/players
+2026-03-20T18:39:48.487+02:00  INFO 1352 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:39:49.490+02:00  INFO 1352 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:39:49.496+02:00  INFO 1352 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 6.327 seconds (process running for 11.198)
+2026-03-20T18:39:49.498+02:00  INFO 1352 --- [Lavalink] [           main] lavalink.server.Launcher                 : Lavalink is ready to accept connections.
+2026-03-20T18:43:42.657+02:00  INFO 21564 --- [Lavalink] [           main] lavalink.server.Launcher                 : Starting Launcher v4.2.2 using Java 25.0.2 with PID 21564 (D:\PersonalProjects\NamBot\DiscordBot\lavalink\Lavalink.jar started by dodog in D:\PersonalProjects\NamBot\DiscordBot\lavalink)
+2026-03-20T18:43:42.660+02:00  INFO 21564 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:43:43.151+02:00  INFO 21564 --- [Lavalink] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3d6bf653-92ea-3fde-943a-10b9f8cd696e
+2026-03-20T18:43:43.462+02:00  INFO 21564 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Found plugin 'youtube-plugin' version '1.18.0'
+2026-03-20T18:43:44.393+02:00  INFO 21564 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Loaded 'youtube-plugin-1.18.0.jar' (17 classes)
+2026-03-20T18:43:45.589+02:00  INFO 21564 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:43:45.648+02:00  INFO 21564 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 4.503 seconds (process running for 4.932)
+2026-03-20T18:43:46.728+02:00  INFO 21564 --- [Lavalink] [           main] lavalink.server.Launcher                 : 
+
+[32m       .  [31m _                  _ _       _    [32m__ _ _
+[32m      /\\ [31m| | __ ___   ____ _| (_)_ __ | | __[32m\ \ \ \
+[32m     ( ( )[31m| |/ _` \ \ / / _` | | | '_ \| |/ /[32m \ \ \ \
+[32m      \\/ [31m| | (_| |\ V / (_| | | | | | |   < [32m  ) ) ) )
+[32m       '  [31m|_|\__,_| \_/ \__,_|_|_|_| |_|_|\_\[32m / / / /
+[0m    =========================================[32m/_/_/_/[0m
+
+	Version:        4.2.2
+	Build time:     06.03.2026 23:24:16 UTC
+	Branch          HEAD
+	Commit:         e8503fd
+	Commit time:    06.03.2026 23:21:15 UTC
+	JVM:            25.0.2
+	Lavaplayer      2.2.6
+
+2026-03-20T18:43:46.738+02:00  INFO 21564 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:43:47.236+02:00  WARN 21564 --- [Lavalink] [           main] io.undertow.websockets.jsr               : UT026010: Buffer pool was not set on WebSocketDeploymentInfo, the default pool will be used
+2026-03-20T18:43:47.258+02:00  INFO 21564 --- [Lavalink] [           main] io.undertow.servlet                      : Initializing Spring embedded WebApplicationContext
+2026-03-20T18:43:47.258+02:00  INFO 21564 --- [Lavalink] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 516 ms
+2026-03-20T18:43:48.499+02:00  INFO 21564 --- [Lavalink] [           main] c.s.d.l.tools.GarbageCollectionMonitor   : GC monitoring enabled, reporting results every 2 minutes.
+2026-03-20T18:43:49.187+02:00  INFO 21564 --- [Lavalink] [           main] d.l.youtube.plugin.YoutubePluginLoader   : YouTube source initialised with clients: ANDROID_VR, ANDROID_MUSIC, WEB_EMBEDDED_PLAYER, WEB, MWEB, TVHTML5_SIMPLY 
+2026-03-20T18:43:49.193+02:00  WARN 21564 --- [Lavalink] [           main] l.server.config.SentryConfiguration      : Turning off sentry
+2026-03-20T18:43:49.373+02:00  INFO 21564 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : OS: WINDOWS, Arch: X86_64
+2026-03-20T18:43:49.375+02:00  INFO 21564 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : Enabling JDA-NAS
+2026-03-20T18:43:49.377+02:00  INFO 21564 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: loading with filter null
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sedmelluq.lava.common.natives.NativeLibraryLoader in an unnamed module (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/lava-common-2.2.6.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-03-20T18:43:49.382+02:00  INFO 21564 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: successfully loaded.
+2026-03-20T18:43:49.582+02:00  INFO 21564 --- [Lavalink] [           main] io.undertow                              : starting server: Undertow - 2.3.13.Final
+2026-03-20T18:43:49.588+02:00  INFO 21564 --- [Lavalink] [           main] org.xnio                                 : XNIO version 3.8.8.Final
+2026-03-20T18:43:49.594+02:00  INFO 21564 --- [Lavalink] [           main] org.xnio.nio                             : XNIO NIO Implementation Version 3.8.8.Final
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jboss.threads.JBossExecutors (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/jboss-threads-3.5.0.Final.jar!/)
+WARNING: Please consider reporting this to the maintainers of class org.jboss.threads.JBossExecutors
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+2026-03-20T18:43:49.705+02:00  INFO 21564 --- [Lavalink] [           main] org.jboss.threads                        : JBoss Threads version 3.5.0.Final
+2026-03-20T18:43:49.750+02:00  INFO 21564 --- [Lavalink] [           main] o.s.b.w.e.undertow.UndertowWebServer     : Undertow started on port 8080 (http) with context path '/'
+2026-03-20T18:43:49.797+02:00  INFO 21564 --- [Lavalink] [  XNIO-1 task-2] io.undertow.servlet                      : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-20T18:43:49.797+02:00  INFO 21564 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-20T18:43:49.798+02:00  INFO 21564 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-03-20T18:43:49.847+02:00  INFO 21564 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /version
+2026-03-20T18:43:49.851+02:00  INFO 21564 --- [Lavalink] [  XNIO-1 task-2] l.server.io.HandshakeInterceptorImpl     : Incoming connection from /127.0.0.1:54389
+2026-03-20T18:43:49.863+02:00  INFO 21564 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/websocket
+2026-03-20T18:43:49.886+02:00  INFO 21564 --- [Lavalink] [  XNIO-1 task-2] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: loading with filter null
+2026-03-20T18:43:49.901+02:00  INFO 21564 --- [Lavalink] [  XNIO-1 task-2] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: successfully loaded.
+2026-03-20T18:43:49.916+02:00  INFO 21564 --- [Lavalink] [  XNIO-1 task-2] lavalink.server.io.SocketServer          : Connection successfully established from Mafic/2.10.1
+2026-03-20T18:43:49.989+02:00  INFO 21564 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/jr9mvbscn2n36l0m, payload={"resuming": true, "timeout": 60}
+2026-03-20T18:43:50.012+02:00  INFO 21564 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/sessions/jr9mvbscn2n36l0m/players
+2026-03-20T18:43:50.754+02:00  INFO 21564 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:43:51.758+02:00  INFO 21564 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:43:51.765+02:00  INFO 21564 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 6.111 seconds (process running for 11.049)
+2026-03-20T18:43:51.766+02:00  INFO 21564 --- [Lavalink] [           main] lavalink.server.Launcher                 : Lavalink is ready to accept connections.
+2026-03-20T18:51:22.853+02:00  INFO 14892 --- [Lavalink] [           main] lavalink.server.Launcher                 : Starting Launcher v4.2.2 using Java 25.0.2 with PID 14892 (D:\PersonalProjects\NamBot\DiscordBot\lavalink\Lavalink.jar started by dodog in D:\PersonalProjects\NamBot\DiscordBot\lavalink)
+2026-03-20T18:51:22.857+02:00  INFO 14892 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:51:23.314+02:00  INFO 14892 --- [Lavalink] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3d6bf653-92ea-3fde-943a-10b9f8cd696e
+2026-03-20T18:51:23.659+02:00  INFO 14892 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Found plugin 'youtube-plugin' version '1.18.0'
+2026-03-20T18:51:24.593+02:00  INFO 14892 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Loaded 'youtube-plugin-1.18.0.jar' (17 classes)
+2026-03-20T18:51:25.802+02:00  INFO 14892 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:51:25.858+02:00  INFO 14892 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 4.59 seconds (process running for 5.081)
+2026-03-20T18:51:26.926+02:00  INFO 14892 --- [Lavalink] [           main] lavalink.server.Launcher                 : 
+
+[32m       .  [31m _                  _ _       _    [32m__ _ _
+[32m      /\\ [31m| | __ ___   ____ _| (_)_ __ | | __[32m\ \ \ \
+[32m     ( ( )[31m| |/ _` \ \ / / _` | | | '_ \| |/ /[32m \ \ \ \
+[32m      \\/ [31m| | (_| |\ V / (_| | | | | | |   < [32m  ) ) ) )
+[32m       '  [31m|_|\__,_| \_/ \__,_|_|_|_| |_|_|\_\[32m / / / /
+[0m    =========================================[32m/_/_/_/[0m
+
+	Version:        4.2.2
+	Build time:     06.03.2026 23:24:16 UTC
+	Branch          HEAD
+	Commit:         e8503fd
+	Commit time:    06.03.2026 23:21:15 UTC
+	JVM:            25.0.2
+	Lavaplayer      2.2.6
+
+2026-03-20T18:51:26.937+02:00  INFO 14892 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T18:51:27.468+02:00  WARN 14892 --- [Lavalink] [           main] io.undertow.websockets.jsr               : UT026010: Buffer pool was not set on WebSocketDeploymentInfo, the default pool will be used
+2026-03-20T18:51:27.488+02:00  INFO 14892 --- [Lavalink] [           main] io.undertow.servlet                      : Initializing Spring embedded WebApplicationContext
+2026-03-20T18:51:27.488+02:00  INFO 14892 --- [Lavalink] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 545 ms
+2026-03-20T18:51:28.654+02:00  INFO 14892 --- [Lavalink] [           main] c.s.d.l.tools.GarbageCollectionMonitor   : GC monitoring enabled, reporting results every 2 minutes.
+2026-03-20T18:51:29.369+02:00  INFO 14892 --- [Lavalink] [           main] d.l.youtube.plugin.YoutubePluginLoader   : YouTube source initialised with clients: ANDROID_VR, ANDROID_MUSIC, WEB_EMBEDDED_PLAYER, WEB, MWEB, TVHTML5_SIMPLY 
+2026-03-20T18:51:29.376+02:00  WARN 14892 --- [Lavalink] [           main] l.server.config.SentryConfiguration      : Turning off sentry
+2026-03-20T18:51:29.628+02:00  INFO 14892 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : OS: WINDOWS, Arch: X86_64
+2026-03-20T18:51:29.628+02:00  INFO 14892 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : Enabling JDA-NAS
+2026-03-20T18:51:29.632+02:00  INFO 14892 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: loading with filter null
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sedmelluq.lava.common.natives.NativeLibraryLoader in an unnamed module (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/lava-common-2.2.6.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-03-20T18:51:29.639+02:00  INFO 14892 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: successfully loaded.
+2026-03-20T18:51:29.855+02:00  INFO 14892 --- [Lavalink] [           main] io.undertow                              : starting server: Undertow - 2.3.13.Final
+2026-03-20T18:51:29.864+02:00  INFO 14892 --- [Lavalink] [           main] org.xnio                                 : XNIO version 3.8.8.Final
+2026-03-20T18:51:29.873+02:00  INFO 14892 --- [Lavalink] [           main] org.xnio.nio                             : XNIO NIO Implementation Version 3.8.8.Final
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jboss.threads.JBossExecutors (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/jboss-threads-3.5.0.Final.jar!/)
+WARNING: Please consider reporting this to the maintainers of class org.jboss.threads.JBossExecutors
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+2026-03-20T18:51:29.982+02:00  INFO 14892 --- [Lavalink] [           main] org.jboss.threads                        : JBoss Threads version 3.5.0.Final
+2026-03-20T18:51:30.040+02:00  INFO 14892 --- [Lavalink] [           main] o.s.b.w.e.undertow.UndertowWebServer     : Undertow started on port 8080 (http) with context path '/'
+2026-03-20T18:51:30.425+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] io.undertow.servlet                      : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-20T18:51:30.425+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-20T18:51:30.427+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-03-20T18:51:30.483+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /version
+2026-03-20T18:51:30.487+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] l.server.io.HandshakeInterceptorImpl     : Incoming connection from /127.0.0.1:54402
+2026-03-20T18:51:30.502+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/websocket
+2026-03-20T18:51:30.528+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: loading with filter null
+2026-03-20T18:51:30.549+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: successfully loaded.
+2026-03-20T18:51:30.573+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] lavalink.server.io.SocketServer          : Connection successfully established from Mafic/2.10.1
+2026-03-20T18:51:30.644+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/v9gtxyhl3jb4xnc1, payload={"resuming": true, "timeout": 60}
+2026-03-20T18:51:30.671+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/sessions/v9gtxyhl3jb4xnc1/players
+2026-03-20T18:51:31.045+02:00  INFO 14892 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:51:32.054+02:00  INFO 14892 --- [Lavalink] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-03-20T18:51:32.063+02:00  INFO 14892 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 6.201 seconds (process running for 11.286)
+2026-03-20T18:51:32.064+02:00  INFO 14892 --- [Lavalink] [           main] lavalink.server.Launcher                 : Lavalink is ready to accept connections.
+2026-03-20T18:52:09.321+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/v9gtxyhl3jb4xnc1/players/1469425144056385559, payload={"voice": {"sessionId": "c81366ff6757e63753e367abf877f37e", "endpoint": "c-mxp05-31ca856e.discord.media:8443", "token": "f16aa562e2ab378a", "channelId": "1482139648233967626"}}
+2026-03-20T18:52:20.600+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : DELETE /v4/sessions/v9gtxyhl3jb4xnc1/players/1469425144056385559
+2026-03-20T18:52:20.602+02:00  INFO 14892 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : DELETE /v4/sessions/v9gtxyhl3jb4xnc1/players/1469425144056385559
+2026-03-20T19:46:36.181+02:00  INFO 18420 --- [Lavalink] [           main] lavalink.server.Launcher                 : Starting Launcher v4.2.2 using Java 25.0.2 with PID 18420 (D:\PersonalProjects\NamBot\DiscordBot\lavalink\Lavalink.jar started by dodog in D:\PersonalProjects\NamBot\DiscordBot\lavalink)
+2026-03-20T19:46:36.184+02:00  INFO 18420 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T19:46:36.663+02:00  INFO 18420 --- [Lavalink] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3d6bf653-92ea-3fde-943a-10b9f8cd696e
+2026-03-20T19:46:36.943+02:00  INFO 18420 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Found plugin 'youtube-plugin' version '1.18.0'
+2026-03-20T19:46:37.959+02:00  INFO 18420 --- [Lavalink] [           main] l.server.bootstrap.PluginManager         : Loaded 'youtube-plugin-1.18.0.jar' (17 classes)
+2026-03-20T19:46:38.176+02:00  INFO 18420 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 2.49 seconds (process running for 2.924)
+2026-03-20T19:46:38.256+02:00  INFO 18420 --- [Lavalink] [           main] lavalink.server.Launcher                 : 
+
+[32m       .  [31m _                  _ _       _    [32m__ _ _
+[32m      /\\ [31m| | __ ___   ____ _| (_)_ __ | | __[32m\ \ \ \
+[32m     ( ( )[31m| |/ _` \ \ / / _` | | | '_ \| |/ /[32m \ \ \ \
+[32m      \\/ [31m| | (_| |\ V / (_| | | | | | |   < [32m  ) ) ) )
+[32m       '  [31m|_|\__,_| \_/ \__,_|_|_|_| |_|_|\_\[32m / / / /
+[0m    =========================================[32m/_/_/_/[0m
+
+	Version:        4.2.2
+	Build time:     06.03.2026 23:24:16 UTC
+	Branch          HEAD
+	Commit:         e8503fd
+	Commit time:    06.03.2026 23:21:15 UTC
+	JVM:            25.0.2
+	Lavaplayer      2.2.6
+
+2026-03-20T19:46:38.272+02:00  INFO 18420 --- [Lavalink] [           main] lavalink.server.Launcher                 : No active profile set, falling back to 1 default profile: "default"
+2026-03-20T19:46:38.856+02:00  WARN 18420 --- [Lavalink] [           main] io.undertow.websockets.jsr               : UT026010: Buffer pool was not set on WebSocketDeploymentInfo, the default pool will be used
+2026-03-20T19:46:38.880+02:00  INFO 18420 --- [Lavalink] [           main] io.undertow.servlet                      : Initializing Spring embedded WebApplicationContext
+2026-03-20T19:46:38.881+02:00  INFO 18420 --- [Lavalink] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 605 ms
+2026-03-20T19:46:39.854+02:00  INFO 18420 --- [Lavalink] [           main] c.s.d.l.tools.GarbageCollectionMonitor   : GC monitoring enabled, reporting results every 2 minutes.
+2026-03-20T19:46:40.594+02:00  INFO 18420 --- [Lavalink] [           main] d.l.youtube.plugin.YoutubePluginLoader   : YouTube source initialised with clients: ANDROID_VR, ANDROID_MUSIC, WEB_EMBEDDED_PLAYER, WEB, MWEB, TVHTML5_SIMPLY 
+2026-03-20T19:46:40.604+02:00  WARN 18420 --- [Lavalink] [           main] l.server.config.SentryConfiguration      : Turning off sentry
+2026-03-20T19:46:40.835+02:00  INFO 18420 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : OS: WINDOWS, Arch: X86_64
+2026-03-20T19:46:40.836+02:00  INFO 18420 --- [Lavalink] [           main] l.server.config.KoeConfiguration         : Enabling JDA-NAS
+2026-03-20T19:46:40.839+02:00  INFO 18420 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: loading with filter null
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sedmelluq.lava.common.natives.NativeLibraryLoader in an unnamed module (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/lava-common-2.2.6.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-03-20T19:46:40.845+02:00  INFO 18420 --- [Lavalink] [           main] c.s.l.c.natives.NativeLibraryLoader      : Native library udpqueue: successfully loaded.
+2026-03-20T19:46:41.083+02:00  INFO 18420 --- [Lavalink] [           main] io.undertow                              : starting server: Undertow - 2.3.13.Final
+2026-03-20T19:46:41.091+02:00  INFO 18420 --- [Lavalink] [           main] org.xnio                                 : XNIO version 3.8.8.Final
+2026-03-20T19:46:41.101+02:00  INFO 18420 --- [Lavalink] [           main] org.xnio.nio                             : XNIO NIO Implementation Version 3.8.8.Final
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jboss.threads.JBossExecutors (jar:file:/D:/PersonalProjects/NamBot/DiscordBot/lavalink/Lavalink.jar!/BOOT-INF/lib/jboss-threads-3.5.0.Final.jar!/)
+WARNING: Please consider reporting this to the maintainers of class org.jboss.threads.JBossExecutors
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+2026-03-20T19:46:41.203+02:00  INFO 18420 --- [Lavalink] [           main] org.jboss.threads                        : JBoss Threads version 3.5.0.Final
+2026-03-20T19:46:41.255+02:00  INFO 18420 --- [Lavalink] [           main] o.s.b.w.e.undertow.UndertowWebServer     : Undertow started on port 8080 (http) with context path '/'
+2026-03-20T19:46:41.266+02:00  INFO 18420 --- [Lavalink] [           main] lavalink.server.Launcher                 : Started Launcher in 3.084 seconds (process running for 6.014)
+2026-03-20T19:46:41.267+02:00  INFO 18420 --- [Lavalink] [           main] lavalink.server.Launcher                 : Lavalink is ready to accept connections.
+2026-03-20T19:46:41.350+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] io.undertow.servlet                      : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-20T19:46:41.351+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-20T19:46:41.352+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-03-20T19:46:41.404+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /version
+2026-03-20T19:46:41.408+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] l.server.io.HandshakeInterceptorImpl     : Incoming connection from /127.0.0.1:50768
+2026-03-20T19:46:41.421+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/websocket
+2026-03-20T19:46:41.449+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: loading with filter null
+2026-03-20T19:46:41.467+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] c.s.l.c.natives.NativeLibraryLoader      : Native library dave-jvm: successfully loaded.
+2026-03-20T19:46:41.486+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] lavalink.server.io.SocketServer          : Connection successfully established from Mafic/2.10.1
+2026-03-20T19:46:41.568+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/wz04bkid6fh4hm1g, payload={"resuming": true, "timeout": 60}
+2026-03-20T19:46:41.593+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/sessions/wz04bkid6fh4hm1g/players
+2026-03-20T19:46:53.005+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/wz04bkid6fh4hm1g/players/1469425144056385559, payload={"voice": {"sessionId": "ea55687ac41c84691cfdfb3998fa479b", "endpoint": "c-mxp05-31ca856e.discord.media:8443", "token": "8b9b0fd317d7e832", "channelId": "1482139648233967626"}}
+2026-03-20T19:47:03.663+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] l.server.player.AudioLoaderRestHandler   : Got request to load for identifier "ytsearch:He's My Man - song and lyrics by Luvcat"
+2026-03-20T19:47:03.939+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] d.l.y.http.YoutubeAccessTokenTracker     : Updating YouTube visitor id succeeded, new one is CgtTR3IzZDZsaE1uSSiYkPbNBjIKCgJFRxIEGgAgZzoMCAEg8YGWm4CD4t5p, next update will be after 600 seconds.
+2026-03-20T19:47:04.344+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] l.server.player.AudioLoaderRestHandler   : Loaded playlist Search results for: He's My Man - song and lyrics by Luvcat
+2026-03-20T19:47:04.361+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : GET /v4/loadtracks?identifier=ytsearch:He's+My+Man+-+song+and+lyrics+by+Luvcat
+2026-03-20T19:47:04.379+02:00  INFO 18420 --- [Lavalink] [  XNIO-1 task-2] l.server.io.RequestLoggingFilter         : PATCH /v4/sessions/wz04bkid6fh4hm1g/players/1469425144056385559?noReplace=False, payload={"encodedTrack": "QAAAtgMAIkx1dmNhdCAtIEhlJ3MgTXkgTWFuIHtseXJpYyB2aWRlb30ABkx1dmNhdAAAAAAAA44oAAsyUk9udXlnX1liQQABACtodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PTJST251eWdfWWJBAQAwaHR0cHM6Ly9pLnl0aW1nLmNvbS92aS8yUk9udXlnX1liQS9tcWRlZmF1bHQuanBnAAAHeW91dHViZQAAAAAAAAAA", "paused": false}

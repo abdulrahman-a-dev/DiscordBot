@@ -105,7 +105,7 @@
             },
             "user_activity": {
                 "933682148068704256": {
-                    "last_seen_ts": 1773968820.118197,
+                    "last_seen_ts": 1774028841.585767,
                     "last_message_ts": 1773967854.579945
                 },
                 "743765147692040212": {
@@ -115,6 +115,10 @@
                 "1376170269877735475": {
                     "last_seen_ts": 1773873362.637168,
                     "last_message_ts": 1773873362.637168
+                },
+                "915963831187013683": {
+                    "last_seen_ts": 1774023719.828634,
+                    "last_message_ts": null
                 }
             },
             "ghost_ping_logs": [],
@@ -195,6 +199,19 @@
                             "points": 30,
                             "moderator": "Web Admin (127.0.0.1)",
                             "reason": "kick"
+                        }
+                    ],
+                    "seeded_from_warns": true
+                },
+                "915963831187013683": {
+                    "score": 20,
+                    "history": [
+                        {
+                            "time": "2026-03-20 19:47:25.874842",
+                            "action": "Mute/Timeout",
+                            "points": 20,
+                            "moderator": "taitoki. (TAITOKI)",
+                            "reason": "test"
                         }
                     ],
                     "seeded_from_warns": true

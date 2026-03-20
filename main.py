@@ -32,10 +32,48 @@ ADMIN_WEB_PASSWORD = os.getenv('ADMIN_WEB_PASSWORD', '').strip()
 AUTO_START_LAVALINK = os.getenv('AUTO_START_LAVALINK', 'false').strip().lower() in {"1", "true", "yes", "on"}
 LAVALINK_JAR_PATH = os.getenv('LAVALINK_JAR_PATH', 'lavalink/Lavalink.jar').strip() or 'lavalink/Lavalink.jar'
 LAVALINK_LOG_PATH = os.getenv('LAVALINK_LOG_PATH', 'lavalink/lavalink.out').strip() or 'lavalink/lavalink.out'
+BOT_LOG_PATH = os.getenv('BOT_LOG_PATH', 'logs/bot.log').strip() or 'logs/bot.log'
 
 app_commands = AppCommandsCompat
 storage = BotStorage(path=BASE_DIR / "nambot_data.json")
 bot_data = storage.data
+
+
+class TeeStream:
+    def __init__(self, *streams):
+        self.streams = streams
+        self.encoding = getattr(streams[0], "encoding", "utf-8")
+
+    def write(self, data):
+        for stream in self.streams:
+            stream.write(data)
+        return len(data)
+
+    def flush(self):
+        for stream in self.streams:
+            stream.flush()
+
+    def isatty(self):
+        return any(getattr(stream, "isatty", lambda: False)() for stream in self.streams)
+
+
+bot_log_handle = None
+
+
+def initialize_file_logging():
+    global bot_log_handle
+
+    log_path = Path(BOT_LOG_PATH)
+    if not log_path.is_absolute():
+        log_path = BASE_DIR / log_path
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    bot_log_handle = open(log_path, "a", encoding="utf-8", buffering=1)
+    sys.stdout = TeeStream(sys.__stdout__, bot_log_handle)
+    sys.stderr = TeeStream(sys.__stderr__, bot_log_handle)
+    print(f"[startup] File logging enabled at {log_path}", flush=True)
+
+
+initialize_file_logging()
 
 def save_data(data=None):
     storage.save()

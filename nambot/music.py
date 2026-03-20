@@ -2,6 +2,7 @@ import asyncio
 import os
 import shutil
 from collections import defaultdict
+from contextlib import suppress
 
 import aiohttp
 from bs4 import BeautifulSoup
@@ -90,7 +91,39 @@ class MusicManager:
             except Exception:
                 pass
 
+    async def _probe_lavalink_server(self, timeout=1.5):
+        try:
+            reader, writer = await asyncio.wait_for(
+                asyncio.open_connection(self.lavalink_host, self.lavalink_port),
+                timeout=timeout,
+            )
+        except Exception:
+            return False
+
+        writer.close()
+        with suppress(Exception):
+            await writer.wait_closed()
+        return True
+
+    def _all_lavalink_nodes(self):
+        try:
+            return list(self.lavalink_pool.label_to_node.values())
+        except Exception:
+            return []
+
     def _has_lavalink_node(self):
+        raw_nodes = self._all_lavalink_nodes()
+        if raw_nodes:
+            for node in raw_nodes:
+                if getattr(node, "available", False):
+                    return True
+                ready_event = getattr(node, "_ready", None)
+                if ready_event and getattr(ready_event, "is_set", lambda: False)():
+                    return True
+                if getattr(node, "_ws", None) is not None:
+                    return True
+                if getattr(node, "_session_id", None):
+                    return True
         if self.lavalink_pool.nodes:
             return True
         try:
@@ -99,16 +132,23 @@ class MusicManager:
         except Exception:
             return False
 
-    def get_status(self, guild_id):
+    async def get_status(self, guild_id):
         state = self._state(guild_id)
-        lavalink_ready = self._has_lavalink_node()
+        guild = self.bot.get_guild(guild_id)
+        player = self._get_lavalink_player(guild) if guild else None
+        player_active = bool(player and (player.is_connected() or self._has_bot_voice_presence(player)))
+        raw_nodes = self._all_lavalink_nodes()
+        server_reachable = await self._probe_lavalink_server()
+        lavalink_ready = self.lavalink_ready or self._has_lavalink_node() or player_active or server_reachable
         self.lavalink_ready = lavalink_ready
         return {
             "configured_mode": self.configured_mode,
-            "active_backend": state["active_backend"] or "none",
+            "active_backend": "lavalink" if player_active else (state["active_backend"] or "none"),
             "last_fallback_reason": state["last_fallback_reason"] or "None",
             "lavalink_ready": lavalink_ready,
             "lavalink_nodes": len(self.lavalink_pool.nodes),
+            "lavalink_raw_nodes": len(raw_nodes),
+            "lavalink_server_reachable": server_reachable,
         }
 
     async def on_ready(self):
@@ -224,13 +264,25 @@ class MusicManager:
         return False, "Nothing playing."
 
     async def music_backend_summary(self, guild_id):
-        status = self.get_status(guild_id)
+        if self.configured_mode in {"auto", "lavalink"} and not self._has_lavalink_node():
+            await self.ensure_lavalink_node()
+        status = await self.get_status(guild_id)
         embed = discord.Embed(title="Music Backend Status", color=discord.Color.blurple())
         embed.add_field(name="Configured Mode", value=status["configured_mode"], inline=True)
         embed.add_field(name="Active Backend", value=status["active_backend"], inline=True)
         embed.add_field(name="Lavalink Ready", value=str(status["lavalink_ready"]), inline=True)
         embed.add_field(name="Lavalink Nodes", value=str(status["lavalink_nodes"]), inline=True)
+        embed.add_field(name="Raw Nodes", value=str(status["lavalink_raw_nodes"]), inline=True)
+        embed.add_field(name="Port Reachable", value=str(status["lavalink_server_reachable"]), inline=True)
         embed.add_field(name="Last Fallback Reason", value=status["last_fallback_reason"], inline=False)
+        print(
+            "music_backend_summary | "
+            f"ready={status['lavalink_ready']} "
+            f"nodes={status['lavalink_nodes']} "
+            f"raw_nodes={status['lavalink_raw_nodes']} "
+            f"reachable={status['lavalink_server_reachable']} "
+            f"active={status['active_backend']}"
+        )
         return embed
 
     async def on_track_end(self, event):
@@ -282,7 +334,10 @@ class MusicManager:
         if query is None:
             return True, f"Switched backend to Lavalink. Reason: {reason}"
 
-        return await self._lavalink_play(interaction, query)
+        player = self._get_lavalink_player(interaction.guild)
+        if not player:
+            return False, "Lavalink connected, but no player is available yet."
+        return await self._lavalink_play_with_player(interaction, player, query)
 
     async def _native_join(self, interaction):
         if not interaction.user.voice or not interaction.user.voice.channel:
@@ -658,15 +713,30 @@ class MusicManager:
         if not interaction.user.voice or not interaction.user.voice.channel:
             return False, "You are not in a voice channel."
 
+        target_channel = interaction.user.voice.channel
+        existing_player = self._get_lavalink_player(interaction.guild)
+        if existing_player:
+            try:
+                if existing_player.channel != target_channel:
+                    await existing_player.move_to(target_channel)
+                if await self._lavalink_wait_connected(existing_player, timeout=1.5) or self._has_lavalink_node():
+                    self.lavalink_ready = True
+                    self._state(interaction.guild.id)["active_backend"] = "lavalink"
+                    return True, f"Joined {target_channel.mention}"
+            except Exception:
+                pass
+
         node_ready = await self.ensure_lavalink_node()
         if not node_ready:
             # Give Lavalink one last short chance right before we fail user-facing join.
             await asyncio.sleep(1.0)
             node_ready = await self.ensure_lavalink_node()
         if not node_ready:
-            return False, "Lavalink is still initializing. Try again in 2-3 seconds."
+            if existing_player or self._has_lavalink_node():
+                self.lavalink_ready = True
+            else:
+                return False, "Lavalink is still initializing. Try again in 2-3 seconds."
 
-        target_channel = interaction.user.voice.channel
         existing_client = interaction.guild.voice_client
         player = self._get_lavalink_player(interaction.guild)
 
@@ -690,6 +760,37 @@ class MusicManager:
             print("Music ensure: voice state not fully confirmed yet; continuing with retry path.")
 
         return True, f"Joined {target_channel.mention}"
+
+    async def _lavalink_play_with_player(self, interaction, player, query):
+        track_result = await self._fetch_lavalink_tracks(player, query)
+        if not track_result:
+            return False, "No playable tracks found for that query."
+
+        tracks = list(track_result.tracks) if isinstance(track_result, mafic.Playlist) else list(track_result)
+        queue = self.lavalink_queues[interaction.guild.id]
+        if isinstance(track_result, mafic.Playlist):
+            queue.extend(tracks)
+            started = False
+            if not player.current:
+                started = await self._lavalink_play_next(interaction.guild)
+            playlist_name = track_result.name or "playlist"
+            self._state(interaction.guild.id)["active_backend"] = "lavalink"
+            if started:
+                return True, f"Added {len(tracks)} tracks from **{playlist_name}** to queue. Playback started."
+            return True, (
+                f"Added {len(tracks)} tracks from **{playlist_name}** to queue. "
+                "Waiting for voice connection to stabilize..."
+            )
+
+        track = tracks[0]
+        queue.append(track)
+        started = False
+        if not player.current:
+            started = await self._lavalink_play_next(interaction.guild)
+        self._state(interaction.guild.id)["active_backend"] = "lavalink"
+        if started:
+            return True, f"Playing **{track.title}** via Lavalink."
+        return True, f"Added **{track.title}** to queue. Waiting for voice connection to stabilize..."
 
     async def _lavalink_play_next(self, guild):
         player = self._get_lavalink_player(guild)
@@ -724,32 +825,6 @@ class MusicManager:
             return False, join_message
 
         player = self._get_lavalink_player(interaction.guild)
-        track_result = await self._fetch_lavalink_tracks(player, query)
-        if not track_result:
-            return False, "No playable tracks found for that query."
-
-        tracks = list(track_result.tracks) if isinstance(track_result, mafic.Playlist) else list(track_result)
-        queue = self.lavalink_queues[interaction.guild.id]
-        if isinstance(track_result, mafic.Playlist):
-            queue.extend(tracks)
-            started = False
-            if not player.current:
-                started = await self._lavalink_play_next(interaction.guild)
-            playlist_name = track_result.name or "playlist"
-            self._state(interaction.guild.id)["active_backend"] = "lavalink"
-            if started:
-                return True, f"Added {len(tracks)} tracks from **{playlist_name}** to queue. Playback started."
-            return True, (
-                f"Added {len(tracks)} tracks from **{playlist_name}** to queue. "
-                "Waiting for voice connection to stabilize..."
-            )
-
-        track = tracks[0]
-        queue.append(track)
-        started = False
-        if not player.current:
-            started = await self._lavalink_play_next(interaction.guild)
-        self._state(interaction.guild.id)["active_backend"] = "lavalink"
-        if started:
-            return True, f"Playing **{track.title}** via Lavalink."
-        return True, f"Added **{track.title}** to queue. Waiting for voice connection to stabilize..."
+        if not player:
+            return False, join_message
+        return await self._lavalink_play_with_player(interaction, player, query)
