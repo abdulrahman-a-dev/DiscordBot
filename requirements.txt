@@ -1,0 +1,7 @@
+py-cord==2.7.1
+aiohttp
+python-dotenv
+PyNaCl
+beautifulsoup4
+mafic
+yt-dlp

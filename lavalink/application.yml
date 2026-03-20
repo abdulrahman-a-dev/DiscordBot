@@ -1,0 +1,64 @@
+server:
+  port: ${LAVALINK_PORT:2333}
+  address: ${LAVALINK_BIND_ADDRESS:0.0.0.0}
+
+lavalink:
+  plugins:
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.0"
+      repository: "https://maven.lavalink.dev/releases"
+  server:
+    password: "${LAVALINK_PASSWORD:changeme}"
+    sources:
+      youtube: false
+      bandcamp: true
+      soundcloud: true
+      twitch: true
+      vimeo: true
+      http: true
+      local: false
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    opusEncodingQuality: 10
+    resamplingQuality: LOW
+    trackStuckThresholdMs: 10000
+    useSeekGhosting: true
+    playerUpdateInterval: 5
+
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    pot:
+      token: "${YOUTUBE_POTOKEN:}"
+      visitorData: "${YOUTUBE_VISITOR_DATA:}"
+    clients:
+      - ANDROID_VR
+      - ANDROID_MUSIC
+      - WEBEMBEDDED
+      - WEB
+      - MWEB
+      - TVHTML5_SIMPLY
+    clientOptions:
+      WEB:
+        playback: false
+      WEBEMBEDDED:
+        playback: false
+      MWEB:
+        playback: false
+
+metrics:
+  prometheus:
+    enabled: false
+    endpoint: /metrics
+
+sentry:
+  dsn: ""
+  environment: ""
+
+logging:
+  file:
+    path: "./logs/"
+  level:
+    root: INFO
+    lavalink: INFO
