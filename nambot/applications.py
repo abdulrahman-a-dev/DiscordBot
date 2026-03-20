@@ -1,7 +1,11 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import re
 
 import discord
+
+
+def timeout_until(minutes):
+    return datetime.now(timezone.utc) + timedelta(minutes=minutes)
 
 
 class ApplicationPanelButton(discord.ui.Button):
@@ -505,7 +509,7 @@ class ApplicationManager:
                 if not voucher_member:
                     raise RuntimeError("Voucher is not in the server.")
                 minutes = timeout_minutes if timeout_minutes is not None else 10
-                await voucher_member.timeout(timedelta(minutes=minutes), reason=mirror_reason)
+                await voucher_member.timeout(timeout_until(minutes), reason=mirror_reason)
                 self.add_mod_heat_action(guild.id, voucher_id, "Mute/Timeout", points, moderator, mirror_reason)
             elif action == "Kick":
                 if not voucher_member:

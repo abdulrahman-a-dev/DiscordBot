@@ -34,6 +34,10 @@
                 "1376170269877735475": {
                     "xp": 30,
                     "level": 1
+                },
+                "915963831187013683": {
+                    "xp": 50,
+                    "level": 4
                 }
             },
             "warns": {
@@ -101,6 +105,9 @@
                 },
                 "1376170269877735475": {
                     "messages_sent": 3
+                },
+                "915963831187013683": {
+                    "messages_sent": 65
                 }
             },
             "user_activity": {
@@ -117,8 +124,8 @@
                     "last_message_ts": 1773873362.637168
                 },
                 "915963831187013683": {
-                    "last_seen_ts": 1774023719.828634,
-                    "last_message_ts": null
+                    "last_seen_ts": 1774038814.054034,
+                    "last_message_ts": 1774038814.054034
                 }
             },
             "ghost_ping_logs": [],
@@ -204,7 +211,7 @@
                     "seeded_from_warns": true
                 },
                 "915963831187013683": {
-                    "score": 20,
+                    "score": 40,
                     "history": [
                         {
                             "time": "2026-03-20 19:47:25.874842",
@@ -212,6 +219,13 @@
                             "points": 20,
                             "moderator": "taitoki. (TAITOKI)",
                             "reason": "test"
+                        },
+                        {
+                            "time": "2026-03-20 22:31:08.436239",
+                            "action": "Mute/Timeout",
+                            "points": 20,
+                            "moderator": "taitoki. (TAITOKI)",
+                            "reason": "No reason provided"
                         }
                     ],
                     "seeded_from_warns": true
@@ -236,12 +250,73 @@
             "ghost_activity_dismissed": {},
             "temp_voice_channels": {},
             "lockdown_state": {
-                "active": false,
-                "reason": null,
-                "started_at": null,
+                "active": true,
+                "reason": "lol",
+                "started_at": 1774038525.582872,
                 "started_by": null,
-                "ends_at": null,
-                "channels": {}
+                "ends_at": 1774040325.582872,
+                "channels": {
+                    "1469446616225415346": {
+                        "everyone": null,
+                        "whitelist": {
+                            "933682148068704256": null
+                        }
+                    },
+                    "1469446617022075091": {
+                        "everyone": null,
+                        "whitelist": {
+                            "933682148068704256": null
+                        }
+                    },
+                    "1469446618230165629": {
+                        "everyone": null,
+                        "whitelist": {
+                            "933682148068704256": null
+                        }
+                    },
+                    "1469446619907887204": {
+                        "everyone": null,
+                        "whitelist": {
+                            "933682148068704256": null
+                        }
+                    },
+                    "1469446621191209194": {
+                        "everyone": null,
+                        "whitelist": {
+                            "933682148068704256": null
+                        }
+                    },
+                    "1469446622948753572": {
+                        "everyone": null,
+                        "whitelist": {
+                            "933682148068704256": null
+                        }
+                    },
+                    "1469446624928338121": {
+                        "everyone": null,
+                        "whitelist": {
+                            "933682148068704256": null
+                        }
+                    },
+                    "1469446625867993089": {
+                        "everyone": null,
+                        "whitelist": {
+                            "933682148068704256": null
+                        }
+                    },
+                    "1483652052419612762": {
+                        "everyone": null,
+                        "whitelist": {
+                            "933682148068704256": null
+                        }
+                    },
+                    "1469446559937593515": {
+                        "everyone": null,
+                        "whitelist": {
+                            "933682148068704256": null
+                        }
+                    }
+                }
             },
             "whitelist_applications": {
                 "933682148068704256-1773800787554": {

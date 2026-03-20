@@ -777,8 +777,7 @@ async def on_message(message):
     check.append(now)
     if len(check) == 10 and (check[-1] - check[0]).total_seconds() < 10:
         try:
-            duration = timedelta(minutes=10)
-            await message.author.timeout(duration, reason="Anti-Spam: Sending messages too fast")
+            await message.author.timeout(timeout_until(10), reason="Anti-Spam: Sending messages too fast")
             await message.channel.send(f"{message.author.mention} has been timed out for 10 minutes for spamming.", delete_after=10)
             log_action(message.guild, f"Anti-Spam Triggered: {message.author} timed out for 10m.")
             # Purge spam
