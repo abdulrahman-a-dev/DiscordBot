@@ -26,6 +26,7 @@ if exist "..\.env" (
     if /i "%%A"=="LAVALINK_PORT" set "LAVALINK_PORT=%%B"
     if /i "%%A"=="LAVALINK_BIND_ADDRESS" set "LAVALINK_BIND_ADDRESS=%%B"
     if /i "%%A"=="LAVALINK_PASSWORD" set "LAVALINK_PASSWORD=%%B"
+    if /i "%%A"=="YOUTUBE_REFRESH_TOKEN" set "YOUTUBE_REFRESH_TOKEN=%%B"
     if /i "%%A"=="YOUTUBE_POTOKEN" set "YOUTUBE_POTOKEN=%%B"
     if /i "%%A"=="YOUTUBE_VISITOR_DATA" set "YOUTUBE_VISITOR_DATA=%%B"
   )
@@ -48,6 +49,9 @@ if %JAVA_MAJOR% LSS 17 (
 
 echo Recommended Lavalink version for DAVE/E2EE: %LAVALINK_COMPAT_VERSION%
 echo Required youtube-plugin version: %YOUTUBE_PLUGIN_VERSION%
+if not defined YOUTUBE_REFRESH_TOKEN (
+  echo Note: YOUTUBE_REFRESH_TOKEN is empty. Lavalink should print a Google device-login URL on first OAuth startup.
+)
 if not defined YOUTUBE_POTOKEN (
   echo Note: YOUTUBE_POTOKEN is empty. If YouTube playback fails, set YOUTUBE_POTOKEN and YOUTUBE_VISITOR_DATA in .env.
 )

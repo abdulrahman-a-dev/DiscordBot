@@ -304,9 +304,14 @@ class MusicManager:
         await self._lavalink_play_next(event.player.guild)
 
     async def on_websocket_closed(self, event):
+        player = getattr(event, "player", None)
+        guild = getattr(player, "guild", None)
+        channel = getattr(player, "channel", None)
         print(
             f"Voice websocket closed: code={event.code} reason={event.reason} "
-            f"by_discord={event.by_discord}"
+            f"by_discord={event.by_discord} "
+            f"guild={getattr(guild, 'id', 'unknown')} "
+            f"channel={getattr(channel, 'id', 'unknown')}"
         )
 
     async def on_node_unavailable(self, node):
@@ -756,8 +761,22 @@ class MusicManager:
         except Exception as exc:
             return False, f"Voice connection failed: {exc}"
 
-        if not await self._lavalink_wait_connected(player, timeout=3.0):
-            print("Music ensure: voice state not fully confirmed yet; continuing with retry path.")
+        if not await self._lavalink_wait_connected(player, timeout=6.0):
+            bot_present = self._has_bot_voice_presence(player)
+            print(
+                "Music ensure: Lavalink voice connection did not stabilize. "
+                f"guild={interaction.guild.id} channel={target_channel.id} "
+                f"bot_present={bot_present} player_connected={player.is_connected()}"
+            )
+            if not bot_present:
+                try:
+                    await player.disconnect(force=True)
+                except Exception:
+                    pass
+                return False, (
+                    "Lavalink joined Discord, but the voice connection did not stabilize. "
+                    "Try again in a few seconds."
+                )
 
         return True, f"Joined {target_channel.mention}"
 

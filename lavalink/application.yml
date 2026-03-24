@@ -29,22 +29,23 @@ plugins:
     enabled: true
     allowSearch: true
     allowDirectVideoIds: true
+    oauth:
+      enabled: true
+      refreshToken: "${YOUTUBE_REFRESH_TOKEN:}"
     pot:
       token: "${YOUTUBE_POTOKEN:}"
       visitorData: "${YOUTUBE_VISITOR_DATA:}"
     clients:
-      - ANDROID_VR
-      - ANDROID_MUSIC
-      - WEBEMBEDDED
+      - TV
       - WEB
-      - MWEB
-      - TVHTML5_SIMPLY
+      - WEBEMBEDDED
+      - ANDROID_VR
     clientOptions:
+      TV:
+        playback: true
       WEB:
         playback: false
       WEBEMBEDDED:
-        playback: false
-      MWEB:
         playback: false
 
 metrics:
@@ -62,3 +63,4 @@ logging:
   level:
     root: INFO
     lavalink: INFO
+    dev.lavalink.youtube.http.YoutubeOauth2Handler: INFO

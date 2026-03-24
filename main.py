@@ -23,6 +23,10 @@ BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 TOKEN = os.getenv('DISCORD_TOKEN')
 MUSIC_BACKEND = os.getenv('MUSIC_BACKEND', 'auto').strip().lower() or 'auto'
+_music_enabled_raw = os.getenv('MUSIC_ENABLED', 'true').strip().lower()
+MUSIC_ENABLED = _music_enabled_raw in {"1", "true", "yes", "on"}
+if MUSIC_BACKEND in {"off", "disabled", "none"}:
+    MUSIC_ENABLED = False
 DEBUG_GUILD_ID = os.getenv('DEBUG_GUILD_ID', '').strip()
 SYNC_COMMANDS_ON_STARTUP = os.getenv('SYNC_COMMANDS_ON_STARTUP', 'false').strip().lower() in {"1", "true", "yes", "on"}
 ADMIN_WEB_ENABLED = os.getenv('ADMIN_WEB_ENABLED', 'false').strip().lower() in {"1", "true", "yes", "on"}
@@ -87,6 +91,10 @@ def startup_log(message):
 
 def timeout_until(minutes):
     return datetime.now(timezone.utc) + timedelta(minutes=minutes)
+
+
+def music_disabled_message():
+    return "Music is disabled in the environment configuration."
 
 
 async def safe_interaction_defer(interaction: discord.Interaction, *, ephemeral=False):
@@ -195,7 +203,7 @@ async def _can_connect(host, port, timeout=1.0):
 async def ensure_local_lavalink():
     global local_lavalink_process, local_lavalink_log_handle
 
-    if not AUTO_START_LAVALINK or MUSIC_BACKEND not in {"auto", "lavalink"}:
+    if not MUSIC_ENABLED or not AUTO_START_LAVALINK or MUSIC_BACKEND not in {"auto", "lavalink"}:
         return
 
     if await _can_connect(music_manager.lavalink_host, music_manager.lavalink_port):
@@ -222,12 +230,20 @@ async def ensure_local_lavalink():
         local_lavalink_log_handle.close()
     local_lavalink_log_handle = open(log_path, "a", encoding="utf-8")
 
+    lavalink_env = os.environ.copy()
+    java_tool_options = lavalink_env.get("JAVA_TOOL_OPTIONS", "").strip()
+    locale_flags = "-Duser.language=en -Duser.country=US"
+    if locale_flags not in java_tool_options:
+        java_tool_options = f"{java_tool_options} {locale_flags}".strip()
+    lavalink_env["JAVA_TOOL_OPTIONS"] = java_tool_options
+
     startup_log(f"Auto-starting Lavalink from {jar_path}")
     local_lavalink_process = await asyncio.create_subprocess_exec(
         "java",
         "-jar",
         jar_path.name,
         cwd=str(jar_path.parent),
+        env=lavalink_env,
         stdout=local_lavalink_log_handle,
         stderr=asyncio.subprocess.STDOUT,
     )
@@ -377,11 +393,14 @@ async def on_ready():
         await application_manager.restore_review_views()
         startup_log("Restoring temporary voice channels")
         await restore_temp_voice_channels()
-        if AUTO_START_LAVALINK:
+        if MUSIC_ENABLED and AUTO_START_LAVALINK:
             startup_log("Ensuring local Lavalink is running")
             await ensure_local_lavalink()
-        startup_log("Initializing music manager")
-        await music_manager.on_ready()
+        if MUSIC_ENABLED:
+            startup_log("Initializing music manager")
+            await music_manager.on_ready()
+        else:
+            startup_log("Music system disabled by environment")
         if ADMIN_WEB_ENABLED:
             startup_log("Starting admin web panel")
             await admin_web.start()
@@ -2233,16 +2252,17 @@ async def check_timers():
             save_data(bot_data)
 
 # --- Voice Commands ---
-@bot.tree.command(name="join", description="Join your voice channel")
-async def join(interaction: discord.Interaction):
-    await safe_interaction_defer(interaction, ephemeral=True)
-    success, message = await music_manager.join(interaction)
-    await safe_interaction_send(interaction, message, ephemeral=True)
+if MUSIC_ENABLED:
+    @bot.tree.command(name="join", description="Join your voice channel")
+    async def join(interaction: discord.Interaction):
+        await safe_interaction_defer(interaction, ephemeral=True)
+        success, message = await music_manager.join(interaction)
+        await safe_interaction_send(interaction, message, ephemeral=True)
 
-@bot.tree.command(name="leave", description="Leave the voice channel")
-async def leave(interaction: discord.Interaction):
-    success, message = await music_manager.leave(interaction)
-    await safe_interaction_send(interaction, message, ephemeral=True)
+    @bot.tree.command(name="leave", description="Leave the voice channel")
+    async def leave(interaction: discord.Interaction):
+        success, message = await music_manager.leave(interaction)
+        await safe_interaction_send(interaction, message, ephemeral=True)
 
 # --- Timer Command ---
 @bot.tree.command(name="timer", description="Set a timer (e.g., 10m, 1h)")
@@ -2449,66 +2469,67 @@ async def daily_ghost_activity_scan():
             await post_ghost_activity_report(guild, flagged_users, automated=True)
 
 # --- Music System ---
-@bot.event
-async def on_track_end(event: mafic.TrackEndEvent):
-    await music_manager.on_track_end(event)
+if MUSIC_ENABLED:
+    @bot.event
+    async def on_track_end(event: mafic.TrackEndEvent):
+        await music_manager.on_track_end(event)
 
-@bot.event
-async def on_track_start(event: mafic.TrackStartEvent):
-    await music_manager.on_track_start(event)
+    @bot.event
+    async def on_track_start(event: mafic.TrackStartEvent):
+        await music_manager.on_track_start(event)
 
-@bot.event
-async def on_track_exception(event: mafic.TrackExceptionEvent):
-    await music_manager.on_track_exception(event)
+    @bot.event
+    async def on_track_exception(event: mafic.TrackExceptionEvent):
+        await music_manager.on_track_exception(event)
 
-@bot.event
-async def on_track_stuck(event: mafic.TrackStuckEvent):
-    await music_manager.on_track_stuck(event)
+    @bot.event
+    async def on_track_stuck(event: mafic.TrackStuckEvent):
+        await music_manager.on_track_stuck(event)
 
-@bot.event
-async def on_websocket_closed(event: mafic.WebSocketClosedEvent):
-    await music_manager.on_websocket_closed(event)
+    @bot.event
+    async def on_websocket_closed(event: mafic.WebSocketClosedEvent):
+        await music_manager.on_websocket_closed(event)
 
-@bot.event
-async def on_node_unavailable(node: mafic.Node):
-    await music_manager.on_node_unavailable(node)
+    @bot.event
+    async def on_node_unavailable(node: mafic.Node):
+        await music_manager.on_node_unavailable(node)
 
-@bot.event
-async def on_node_ready(node: mafic.Node):
-    await music_manager.on_node_ready(node)
+    @bot.event
+    async def on_node_ready(node: mafic.Node):
+        await music_manager.on_node_ready(node)
 
-@bot.tree.command(name="play", description="Play a song from URL or Name")
-async def play(interaction: discord.Interaction, query: str):
-    await safe_interaction_defer(interaction)
-    success, message = await music_manager.play(interaction, query)
-    await safe_interaction_send(
-        interaction,
-        message,
-        ephemeral=not success and interaction.guild is not None,
-    )
+    @bot.tree.command(name="play", description="Play a song from URL or Name")
+    async def play(interaction: discord.Interaction, query: str):
+        await safe_interaction_defer(interaction)
+        success, message = await music_manager.play(interaction, query)
+        await safe_interaction_send(
+            interaction,
+            message,
+            ephemeral=not success and interaction.guild is not None,
+        )
 
-@bot.tree.command(name="queue", description="Show the music queue")
-async def show_queue(interaction: discord.Interaction):
-    success, message = await music_manager.show_queue(interaction)
-    await safe_interaction_send(interaction, message, ephemeral=True)
+    @bot.tree.command(name="queue", description="Show the music queue")
+    async def show_queue(interaction: discord.Interaction):
+        success, message = await music_manager.show_queue(interaction)
+        await safe_interaction_send(interaction, message, ephemeral=True)
 
-@bot.tree.command(name="stop", description="Stop music and clear queue")
-async def stop(interaction: discord.Interaction):
-    success, message = await music_manager.stop(interaction)
-    await safe_interaction_send(interaction, message, ephemeral=not success)
+    @bot.tree.command(name="stop", description="Stop music and clear queue")
+    async def stop(interaction: discord.Interaction):
+        success, message = await music_manager.stop(interaction)
+        await safe_interaction_send(interaction, message, ephemeral=not success)
 
-@bot.tree.command(name="skip", description="Skip current song")
-async def skip(interaction: discord.Interaction):
-    success, message = await music_manager.skip(interaction)
-    await safe_interaction_send(interaction, message, ephemeral=not success)
+    @bot.tree.command(name="skip", description="Skip current song")
+    async def skip(interaction: discord.Interaction):
+        success, message = await music_manager.skip(interaction)
+        await safe_interaction_send(interaction, message, ephemeral=not success)
 
-@bot.tree.command(name="music-backend", description="Show music backend status for this server")
-async def music_backend(interaction: discord.Interaction):
-    if not is_staff(interaction):
-        await safe_interaction_send(interaction, "You need staff permissions.", ephemeral=True)
-        return
-    embed = await music_manager.music_backend_summary(interaction.guild_id)
-    await safe_interaction_send(interaction, embed=embed, ephemeral=True)
+    @bot.tree.command(name="music-backend", description="Show music backend status for this server")
+    async def music_backend(interaction: discord.Interaction):
+        if not is_staff(interaction):
+            await safe_interaction_send(interaction, "You need staff permissions.", ephemeral=True)
+            return
+        embed = await music_manager.music_backend_summary(interaction.guild_id)
+        await safe_interaction_send(interaction, embed=embed, ephemeral=True)
 
 # Run Bot
 if __name__ == "__main__":
@@ -2520,6 +2541,7 @@ if __name__ == "__main__":
 
     startup_log(
         f"Starting bot with MUSIC_BACKEND={MUSIC_BACKEND}, "
+        f"music_enabled={MUSIC_ENABLED}, "
         f"debug_guilds={debug_guilds}, sync_on_startup={SYNC_COMMANDS_ON_STARTUP}, "
         f"admin_web={ADMIN_WEB_ENABLED}@{ADMIN_WEB_HOST}:{ADMIN_WEB_PORT}, "
         f"auto_start_lavalink={AUTO_START_LAVALINK}"

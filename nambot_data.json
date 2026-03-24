@@ -24,7 +24,7 @@
             },
             "levels": {
                 "933682148068704256": {
-                    "xp": 200,
+                    "xp": 230,
                     "level": 4
                 },
                 "743765147692040212": {
@@ -63,6 +63,11 @@
                         "reason": "oh noooo",
                         "author": "Web Admin (127.0.0.1)",
                         "time": "2026-03-18 22:12:09.591846"
+                    },
+                    {
+                        "reason": "lkhj",
+                        "author": "taitoki.",
+                        "time": "2026-03-21 03:52:45.694315"
                     }
                 ],
                 "743765147692040212": [
@@ -81,6 +86,13 @@
                         "author": "Web Admin (127.0.0.1)",
                         "time": "2026-03-18 22:12:09.593977"
                     }
+                ],
+                "941332014311813161": [
+                    {
+                        "reason": "Mirrored Warning because of vouched member 933682148068704256. Original reason: lkhj",
+                        "author": "taitoki. (TAITOKI)",
+                        "time": "2026-03-21 03:52:45.697394"
+                    }
                 ]
             },
             "scheduled_announcements": [],
@@ -98,7 +110,7 @@
             "rank_roles": {},
             "message_stats": {
                 "933682148068704256": {
-                    "messages_sent": 80
+                    "messages_sent": 83
                 },
                 "743765147692040212": {
                     "messages_sent": 6
@@ -112,8 +124,8 @@
             },
             "user_activity": {
                 "933682148068704256": {
-                    "last_seen_ts": 1774028841.585767,
-                    "last_message_ts": 1773967854.579945
+                    "last_seen_ts": 1774057953.562744,
+                    "last_message_ts": 1774057555.392164
                 },
                 "743765147692040212": {
                     "last_seen_ts": 1773872986.080478,
@@ -124,8 +136,12 @@
                     "last_message_ts": 1773873362.637168
                 },
                 "915963831187013683": {
-                    "last_seen_ts": 1774038814.054034,
+                    "last_seen_ts": 1774044027.859074,
                     "last_message_ts": 1774038814.054034
+                },
+                "941332014311813161": {
+                    "last_seen_ts": 1774057362.694803,
+                    "last_message_ts": null
                 }
             },
             "ghost_ping_logs": [],
@@ -144,7 +160,7 @@
                     "seeded_from_warns": true
                 },
                 "933682148068704256": {
-                    "score": 30,
+                    "score": 40,
                     "history": [
                         {
                             "time": "2026-03-18 04:27:27.764596",
@@ -166,6 +182,13 @@
                             "points": 10,
                             "moderator": "Web Admin (127.0.0.1)",
                             "reason": "oh noooo"
+                        },
+                        {
+                            "time": "2026-03-21 03:52:45.695852",
+                            "action": "Warning",
+                            "points": 10,
+                            "moderator": "taitoki. (TAITOKI)",
+                            "reason": "lkhj"
                         }
                     ],
                     "seeded_from_warns": true
@@ -229,6 +252,19 @@
                         }
                     ],
                     "seeded_from_warns": true
+                },
+                "941332014311813161": {
+                    "score": 10,
+                    "history": [
+                        {
+                            "time": "2026-03-21 03:52:45.699006",
+                            "action": "Warning",
+                            "points": 10,
+                            "moderator": "taitoki. (TAITOKI)",
+                            "reason": "Mirrored Warning because of vouched member 933682148068704256. Original reason: lkhj"
+                        }
+                    ],
+                    "seeded_from_warns": true
                 }
             },
             "nickname_history": {
@@ -250,73 +286,12 @@
             "ghost_activity_dismissed": {},
             "temp_voice_channels": {},
             "lockdown_state": {
-                "active": true,
-                "reason": "lol",
-                "started_at": 1774038525.582872,
+                "active": false,
+                "reason": null,
+                "started_at": null,
                 "started_by": null,
-                "ends_at": 1774040325.582872,
-                "channels": {
-                    "1469446616225415346": {
-                        "everyone": null,
-                        "whitelist": {
-                            "933682148068704256": null
-                        }
-                    },
-                    "1469446617022075091": {
-                        "everyone": null,
-                        "whitelist": {
-                            "933682148068704256": null
-                        }
-                    },
-                    "1469446618230165629": {
-                        "everyone": null,
-                        "whitelist": {
-                            "933682148068704256": null
-                        }
-                    },
-                    "1469446619907887204": {
-                        "everyone": null,
-                        "whitelist": {
-                            "933682148068704256": null
-                        }
-                    },
-                    "1469446621191209194": {
-                        "everyone": null,
-                        "whitelist": {
-                            "933682148068704256": null
-                        }
-                    },
-                    "1469446622948753572": {
-                        "everyone": null,
-                        "whitelist": {
-                            "933682148068704256": null
-                        }
-                    },
-                    "1469446624928338121": {
-                        "everyone": null,
-                        "whitelist": {
-                            "933682148068704256": null
-                        }
-                    },
-                    "1469446625867993089": {
-                        "everyone": null,
-                        "whitelist": {
-                            "933682148068704256": null
-                        }
-                    },
-                    "1483652052419612762": {
-                        "everyone": null,
-                        "whitelist": {
-                            "933682148068704256": null
-                        }
-                    },
-                    "1469446559937593515": {
-                        "everyone": null,
-                        "whitelist": {
-                            "933682148068704256": null
-                        }
-                    }
-                }
+                "ends_at": null,
+                "channels": {}
             },
             "whitelist_applications": {
                 "933682148068704256-1773800787554": {
@@ -370,13 +345,26 @@
                     "review_channel_id": 1469446617022075091,
                     "review_message_id": 1483950043592523947,
                     "last_updated_by": "Denied by Web Admin (127.0.0.1)"
+                },
+                "933682148068704256-1774057746931": {
+                    "id": "933682148068704256-1774057746931",
+                    "applicant_id": 933682148068704256,
+                    "voucher_id": 941332014311813161,
+                    "character_name": "dodo",
+                    "code": ".",
+                    "status": "approved",
+                    "created_at": 1774057746.931111,
+                    "updated_at": 1774057941.243967,
+                    "review_channel_id": 1469446617022075091,
+                    "review_message_id": 1484730549879705651,
+                    "last_updated_by": "Approved by Web Admin (127.0.0.1)"
                 }
             },
             "vouch_links": {
                 "933682148068704256": {
-                    "voucher_id": 743765147692040212,
-                    "application_id": "933682148068704256-1773864463932",
-                    "approved_at": 1773864480.461829,
+                    "voucher_id": 941332014311813161,
+                    "application_id": "933682148068704256-1774057746931",
+                    "approved_at": 1774057941.243967,
                     "approved_by": "Web Admin (127.0.0.1)"
                 }
             }
