@@ -3,7 +3,7 @@
 Use this checklist to verify the current NamBot feature set, including the new security and moderation systems.
 
 ## 0. Code Layout Smoke Check
-- [ ] Confirm the application/vouch system now lives in [nambot/applications.py](d:/PersonalProjects/NamBot/nambot/applications.py).
+- [ ] Confirm the application/vouch system now lives in [nambot/applications.py](./nambot/applications.py).
 - [ ] Confirm `main.py` still imports and wires `ApplicationManager` correctly before starting the bot.
 - [ ] Run `python -m py_compile main.py nambot\\applications.py nambot\\music.py nambot\\storage.py nambot\\compat.py`.
 - [ ] Expected: no syntax errors after refactors or feature moves.
@@ -13,7 +13,8 @@ Use this checklist to verify the current NamBot feature set, including the new s
 ## 1. Initial Setup
 - [ ] Run `pip install -r requirements.txt`.
 - [ ] Expected: `py-cord`, `mafic`, and `yt-dlp` install successfully.
-- [ ] For faster slash-command updates while testing, set `DEBUG_GUILD_ID=<your server id>` in `.env`.
+- [ ] For faster slash-command updates while testing, set `DEBUG_GUILD_ID=<your server id>` and `SYNC_COMMANDS_ON_STARTUP=true` in `.env`.
+- [ ] Expected: startup logs show `Slash command sync queued in background` and then `Synced ... command(s)` for that server after restart.
 - [ ] Expected: new slash commands such as `/setup_applications` appear in that server immediately after restart instead of waiting on global propagation.
 - [ ] If you want the web dashboard, set `ADMIN_WEB_ENABLED=true`, `ADMIN_WEB_HOST=127.0.0.1`, `ADMIN_WEB_PORT=8080`, and `ADMIN_WEB_PASSWORD=<strong password>` in `.env`.
 - [ ] Expected: startup logs include the admin web target and later print `[admin-web] Running at http://127.0.0.1:8080`.
@@ -31,7 +32,7 @@ Use this checklist to verify the current NamBot feature set, including the new s
 - [ ] Set `welcome_msg` and `welcome_dm`.
 - [ ] Verify the saved IDs and values in `nambot_data.json`.
 - [ ] Restart the bot after changing slash-command code or `.env` command-sync settings.
-- [ ] Expected: `/setup_applications` is visible and `/setup` includes `application_panel_channel`, `application_review_channel`, and `application_role`.
+- [ ] Expected: `/setup_applications` is visible and `/setup` includes `application_panel_channel`, `application_review_channel`, and `application_role` when startup sync is enabled for the restart.
 
 ## 2. Verification System
 - [ ] Run `/setup_verification` in a verification channel.
@@ -304,7 +305,7 @@ Use this checklist to verify the current NamBot feature set, including the new s
 - [ ] Verify `.env` contains `YTDLP_JS_RUNTIMES=node` for native YouTube extraction.
 - [ ] Install Java 17+ (`java -version` should show 17 or newer).
 - [ ] Install a DAVE/E2EE-capable Lavalink jar (`v4.2.2` recommended).
-- [ ] Easiest: run `install_lavalink_compat.bat` once.
+- [ ] Download `https://github.com/lavalink-devs/Lavalink/releases/download/4.2.2/Lavalink.jar` and place it at `lavalink\Lavalink.jar`.
 - [ ] Confirm `lavalink\Lavalink.jar` exists.
 - [ ] Confirm `lavalink\application.yml` exists and uses `LAVALINK_PASSWORD` (env placeholder is recommended).
 - [ ] Start Lavalink with `run_lavalink.bat` (recommended) or run `java -jar .\lavalink\Lavalink.jar` from project root.
@@ -343,7 +344,7 @@ Use this checklist to verify the current NamBot feature set, including the new s
 - [ ] If `MUSIC_BACKEND=auto`, intentionally stop Lavalink and test native behavior, then start Lavalink and retry to confirm fallback is automatic.
 - [ ] If you see `Unable to access jarfile Lavalink.jar`, run from the correct path: `java -jar .\lavalink\Lavalink.jar` or use `run_lavalink.bat`.
 - [ ] If you see `UnsupportedClassVersionError` (class file version 61.0), upgrade Java to 17+ and retry.
-- [ ] If you see `Voice websocket closed: code=4017 reason=E2EE/DAVE protocol required`, upgrade Lavalink to `v4.2.2` using `install_lavalink_compat.bat`.
+- [ ] If you see `Voice websocket closed: code=4017 reason=E2EE/DAVE protocol required`, replace `lavalink\Lavalink.jar` with Lavalink `v4.2.2`.
 - [ ] If you see `UnsupportedVersionWarning` from Mafic, continue if playback works; this bot applies a runtime `channelId` voice-update patch for Lavalink `4.2.x`.
 - [ ] If Lavalink logs `Invalid status code for player api response: 400`, use youtube-plugin `1.18.0` and remove old plugin jars from `lavalink\plugins` before restarting.
 - [ ] Confirm Lavalink startup logs show `Found plugin 'youtube-plugin' version 1.18.0`.

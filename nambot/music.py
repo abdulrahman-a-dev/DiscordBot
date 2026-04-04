@@ -58,6 +58,8 @@ class MusicManager:
         self.ffmpeg_path = os.path.join(os.getcwd(), "ffmpeg.exe")
         if not os.path.exists(self.ffmpeg_path):
             self.ffmpeg_path = "ffmpeg"
+        self.ytdlp_proxy = os.getenv("YTDLP_PROXY", "").strip()
+        self.ytdlp_source_address = os.getenv("YTDLP_SOURCE_ADDRESS", "0.0.0.0").strip() or "0.0.0.0"
         self.ytdlp_js_runtimes = self._resolve_js_runtimes()
         self.ytdlp_remote_components = self._resolve_remote_components()
         self.ytdlp_player_clients = self._resolve_player_clients()
@@ -422,8 +424,10 @@ class MusicManager:
             "noplaylist": True,
             "quiet": True,
             "default_search": "ytsearch5",
-            "source_address": "0.0.0.0",
+            "source_address": self.ytdlp_source_address,
         }
+        if self.ytdlp_proxy:
+            options["proxy"] = self.ytdlp_proxy
         if self.ytdlp_js_runtimes:
             options["js_runtimes"] = self.ytdlp_js_runtimes
         if self.ytdlp_remote_components:
@@ -526,11 +530,15 @@ class MusicManager:
         raise RuntimeError("No playable native YouTube search result was found.")
 
     def _native_source(self, track):
+        before_options = "-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5"
+        if self.ytdlp_proxy:
+            before_options = f"{before_options} -http_proxy {self.ytdlp_proxy}"
+
         return discord.PCMVolumeTransformer(
             discord.FFmpegPCMAudio(
                 track["stream_url"],
                 executable=self.ffmpeg_path,
-                before_options="-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5",
+                before_options=before_options,
                 options="-vn",
             )
         )

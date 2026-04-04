@@ -297,7 +297,7 @@ class VerifyView(discord.ui.View):
         super().__init__(timeout=None)
 
     @discord.ui.button(label="Verify", style=discord.ButtonStyle.green, custom_id="verify_button")
-    async def verify(self, interaction: discord.Interaction, button: discord.ui.Button):
+    async def verify(self, button: discord.ui.Button, interaction: discord.Interaction):
         g_data = get_guild_data(interaction.guild_id)
         role_id = g_data['config']['verify_role_id']
         if not role_id:
@@ -331,7 +331,7 @@ class TicketView(discord.ui.View):
         super().__init__(timeout=None)
 
     @discord.ui.button(label="Open Ticket", style=discord.ButtonStyle.blurple, emoji="🎫", custom_id="create_ticket")
-    async def create_ticket(self, interaction: discord.Interaction, button: discord.ui.Button):
+    async def create_ticket(self, button: discord.ui.Button, interaction: discord.Interaction):
         g_data = get_guild_data(interaction.guild_id)
         category_id = g_data['config']['ticket_category_id']
         category = interaction.guild.get_channel(category_id) if category_id else None
@@ -362,7 +362,7 @@ class CloseTicketView(discord.ui.View):
         super().__init__(timeout=None)
 
     @discord.ui.button(label="Close Ticket", style=discord.ButtonStyle.red, custom_id="close_ticket")
-    async def close_ticket(self, interaction: discord.Interaction, button: discord.ui.Button):
+    async def close_ticket(self, button: discord.ui.Button, interaction: discord.Interaction):
         await interaction.response.send_message("Deleting ticket in 5 seconds...")
         await asyncio.sleep(5)
         await interaction.channel.delete()
@@ -373,10 +373,27 @@ async def sync_commands_background():
     if not bot.debug_guilds:
         startup_log("Skipping slash command sync because DEBUG_GUILD_ID is not set")
         return
+    target_guild_ids = list(bot.debug_guilds)
+    visible_guild_ids = {guild.id for guild in bot.guilds}
+    missing_guild_ids = [guild_id for guild_id in target_guild_ids if guild_id not in visible_guild_ids]
+    if missing_guild_ids:
+        startup_log(
+            "Skipping slash command sync because the bot cannot access "
+            f"DEBUG_GUILD_ID target(s): {missing_guild_ids}. "
+            "Update DEBUG_GUILD_ID to a server the bot is in, or disable startup sync."
+        )
+        return
     startup_log("Syncing slash commands")
     try:
         synced = await bot.tree.sync()
         startup_log(f"Synced {len(synced)} command(s)")
+    except discord.Forbidden as exc:
+        startup_log(
+            "Failed to sync commands: Discord returned Missing Access for "
+            f"DEBUG_GUILD_ID={target_guild_ids}. "
+            "Make sure the bot is still in that server and was invited with the applications.commands scope. "
+            f"Original error: {exc}"
+        )
     except Exception as exc:
         startup_log(f"Failed to sync commands: {exc}")
 
