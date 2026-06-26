@@ -63,6 +63,11 @@ def get_default_guild_data():
             "ends_at": None,
             "channels": {},
         },
+        "nuke_snapshot": {
+            "roles": [],
+            "channels": [],
+            "snapshot_at": None,
+        },
     }
 
 

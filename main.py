@@ -173,12 +173,39 @@ rank_cooldowns = {}
 recent_ban_actions = {}
 recent_kick_actions = {}
 
+# Anti-Nuke: heat trackers for destructive audit-log actions, keyed by executor id
+channel_delete_heat = defaultdict(lambda: deque(maxlen=4))
+channel_create_heat = defaultdict(lambda: deque(maxlen=4))
+channel_update_heat = defaultdict(lambda: deque(maxlen=4))
+role_delete_heat = defaultdict(lambda: deque(maxlen=4))
+webhook_create_heat = defaultdict(lambda: deque(maxlen=4))
+
+# Anti-Nuke: recently-created channels per executor id, so a flagged nuker's junk
+# channels can be deleted (not just the originals restored). List of (channel_id, created_at).
+recent_channel_creations = defaultdict(list)
+RECENT_CREATION_RETENTION_SECONDS = 60
+
+# Anti-Nuke: tracks (channel_id, content, timestamp, message) per author to catch a
+# compromised account blasting the same message into many channels at once
+cross_channel_spam_tracker = defaultdict(list)
+
+# Anti-Nuke: guild ids currently being auto-restored, to avoid two simultaneous restores
+guilds_restoring = set()
+
 RANK_COOLDOWN_SECONDS = 10
 GHOST_PING_WINDOW_SECONDS = 10
 GHOST_ACTIVITY_DAYS = 7
 MAX_GHOST_PING_LOGS = 200
 MAX_MOD_HEAT_HISTORY = 200
 MAX_NICKNAME_HISTORY = 50
+
+NUKE_ACTION_THRESHOLD = 4 # Number of destructive actions...
+NUKE_ACTION_WINDOW_SECONDS = 10 # ...within this many seconds triggers anti-nuke
+NUKE_TIMEOUT_MINUTES = 40319 # ~28 days, the maximum Discord timeout allows
+CROSS_CHANNEL_SPAM_WINDOW_SECONDS = 30
+CROSS_CHANNEL_SPAM_MIN_CHANNELS = 3
+COMPROMISED_ACCOUNT_TIMEOUT_MINUTES = 120
+SNAPSHOT_INTERVAL_MINUTES = 20
 
 music_manager = MusicManager(bot)
 command_sync_task = None
@@ -285,8 +312,9 @@ async def _bot_close_with_cleanup(*args, **kwargs):
         await admin_web.stop()
         await stop_local_lavalink()
         await music_manager.close()
-    finally:
-        return await _original_bot_close(*args, **kwargs)
+    except Exception as e:
+        print(f"Error during cleanup: {e}")
+    return await _original_bot_close(*args, **kwargs)
 
 bot.close = _bot_close_with_cleanup
 
@@ -370,28 +398,29 @@ class CloseTicketView(discord.ui.View):
 # --- Bot Events ---
 
 async def sync_commands_background():
-    if not bot.debug_guilds:
-        startup_log("Skipping slash command sync because DEBUG_GUILD_ID is not set")
-        return
-    target_guild_ids = list(bot.debug_guilds)
-    visible_guild_ids = {guild.id for guild in bot.guilds}
-    missing_guild_ids = [guild_id for guild_id in target_guild_ids if guild_id not in visible_guild_ids]
-    if missing_guild_ids:
-        startup_log(
-            "Skipping slash command sync because the bot cannot access "
-            f"DEBUG_GUILD_ID target(s): {missing_guild_ids}. "
-            "Update DEBUG_GUILD_ID to a server the bot is in, or disable startup sync."
-        )
-        return
-    startup_log("Syncing slash commands")
+    # Gather all guilds the bot is currently in
+    active_guilds = list(bot.guilds)
+    if not active_guilds:
+        # Fall back to bot.debug_guilds if available and cache is empty
+        if bot.debug_guilds:
+            startup_log("No active guilds found in cache; syncing to debug_guilds as fallback.")
+            target_guild_ids = list(bot.debug_guilds)
+        else:
+            startup_log("No active guilds or debug guilds found to sync slash commands to.")
+            return
+    else:
+        target_guild_ids = [guild.id for guild in active_guilds]
+
+    guild_info = [f"'{guild.name}' ({guild.id})" for guild in active_guilds]
+    startup_log(f"Syncing slash commands fast to active server(s): {', '.join(guild_info) or target_guild_ids}")
+    
     try:
-        synced = await bot.tree.sync()
-        startup_log(f"Synced {len(synced)} command(s)")
+        synced = await bot.tree.sync(guild_ids=target_guild_ids)
+        startup_log(f"Synced {len(synced)} command(s) instantly to {len(target_guild_ids)} server(s).")
     except discord.Forbidden as exc:
         startup_log(
-            "Failed to sync commands: Discord returned Missing Access for "
-            f"DEBUG_GUILD_ID={target_guild_ids}. "
-            "Make sure the bot is still in that server and was invited with the applications.commands scope. "
+            f"Failed to sync commands: Discord returned Missing Access (Forbidden). "
+            "Ensure the bot is still in those servers and was invited with the applications.commands scope. "
             f"Original error: {exc}"
         )
     except Exception as exc:
@@ -430,6 +459,13 @@ async def on_ready():
             except Exception:
                 pass
 
+        startup_log("Taking initial anti-nuke snapshot of roles/channels")
+        for guild in bot.guilds:
+            try:
+                snapshot_guild_state(guild)
+            except Exception as e:
+                startup_log(f"Failed to snapshot guild '{guild.name}': {e}")
+
         if SYNC_COMMANDS_ON_STARTUP and (command_sync_task is None or command_sync_task.done()):
             command_sync_task = asyncio.create_task(sync_commands_background())
             startup_log("Slash command sync queued in background")
@@ -448,6 +484,8 @@ async def on_ready():
             check_lockdowns.start()
         if not daily_ghost_activity_scan.is_running():
             daily_ghost_activity_scan.start()
+        if not periodic_nuke_snapshot.is_running():
+            periodic_nuke_snapshot.start()
         startup_log("Background tasks started")
     except Exception as exc:
         startup_log(f"on_ready failed: {exc}")
@@ -457,6 +495,21 @@ async def on_ready():
 async def on_connect():
     startup_log("Discord gateway connected")
 
+
+@bot.event
+async def on_guild_join(guild):
+    startup_log(f"Joined new guild: '{guild.name}' ({guild.id}). Syncing slash commands...")
+    try:
+        synced = await bot.tree.sync(guild_ids=[guild.id])
+        startup_log(f"Successfully synced {len(synced)} command(s) instantly to newly joined guild: '{guild.name}'")
+    except Exception as exc:
+        startup_log(f"Failed to sync slash commands to newly joined guild '{guild.name}': {exc}")
+
+
+@bot.event
+async def on_interaction(interaction):
+    startup_log(f"Received interaction: {interaction.type} for {getattr(interaction, 'data', {})} from {interaction.user}")
+    await bot.process_application_commands(interaction)
 
 @bot.event
 async def on_application_command_error(ctx, error):
@@ -746,6 +799,56 @@ async def on_member_unban(guild, user):
     log_action(guild, f"Member Unbanned: {user.name} ({user.id})")
 
 @bot.event
+async def on_guild_channel_delete(channel):
+    guild = channel.guild
+    if not guild:
+        return
+    log_action(guild, f"Channel Deleted: {channel.name}")
+    executor = await is_recent_audit_action(guild, discord.AuditLogAction.channel_delete, channel.id)
+    if executor:
+        await register_nuke_action(guild, executor, channel_delete_heat, "mass channel deletion")
+
+@bot.event
+async def on_guild_channel_create(channel):
+    guild = channel.guild
+    if not guild:
+        return
+    executor = await is_recent_audit_action(guild, discord.AuditLogAction.channel_create, channel.id)
+    if executor:
+        cutoff = now_timestamp() - RECENT_CREATION_RETENTION_SECONDS
+        creations = recent_channel_creations[executor.id]
+        creations[:] = [c for c in creations if c[1] >= cutoff]
+        creations.append((channel.id, now_timestamp()))
+        await register_nuke_action(guild, executor, channel_create_heat, "mass channel creation")
+
+@bot.event
+async def on_guild_channel_update(before, after):
+    guild = after.guild
+    if not guild or before.name == after.name:
+        return
+    executor = await is_recent_audit_action(guild, discord.AuditLogAction.channel_update, after.id)
+    if executor:
+        await register_nuke_action(guild, executor, channel_update_heat, "mass channel rename")
+
+@bot.event
+async def on_guild_role_delete(role):
+    guild = role.guild
+    if not guild:
+        return
+    executor = await is_recent_audit_action(guild, discord.AuditLogAction.role_delete, role.id)
+    if executor:
+        await register_nuke_action(guild, executor, role_delete_heat, "mass role deletion")
+
+@bot.event
+async def on_webhooks_update(channel):
+    guild = channel.guild
+    if not guild:
+        return
+    executor = await is_recent_audit_action(guild, discord.AuditLogAction.webhook_create, None)
+    if executor:
+        await register_nuke_action(guild, executor, webhook_create_heat, "mass webhook creation")
+
+@bot.event
 async def on_message_delete(message):
     if not message.guild or message.author.bot:
         return
@@ -820,7 +923,25 @@ async def on_message(message):
             await message.channel.purge(limit=10, check=lambda m: m.author == message.author)
         except Exception as e:
             print(f"Failed to timeout spammer: {e}")
-    
+
+    # Anti-Nuke: compromised account posting the same message (text and/or image) into many channels at once
+    text_key = message.content.strip().lower()
+    attachment_key = tuple(sorted((a.filename, a.size) for a in message.attachments))
+    content_key = (text_key, attachment_key)
+    if (text_key or attachment_key) and not is_user_whitelisted(message.guild.id, message.author.id):
+        tracker = cross_channel_spam_tracker[message.author.id]
+        tracker.append((message.channel.id, content_key, now_timestamp(), message))
+        cutoff = now_timestamp() - CROSS_CHANNEL_SPAM_WINDOW_SECONDS
+        tracker = [t for t in tracker if t[2] >= cutoff]
+        cross_channel_spam_tracker[message.author.id] = tracker
+
+        matching = [t for t in tracker if t[1] == content_key]
+        distinct_channels = {t[0] for t in matching}
+        if len(distinct_channels) >= CROSS_CHANNEL_SPAM_MIN_CHANNELS:
+            cross_channel_spam_tracker[message.author.id] = []
+            await handle_compromised_account(message.guild, message.author, matching)
+            return
+
     # Leveling
     if user_id not in g_data['levels']:
         g_data['levels'][user_id] = {'xp': 0, 'level': 1}
@@ -903,9 +1024,12 @@ async def send_log(guild, content):
     channel_id = g_data['config']['log_channel_id']
     if not channel_id: return
     channel = guild.get_channel(channel_id)
-    if channel:
-        embed = discord.Embed(description=content, color=discord.Color.blue(), timestamp=datetime.now())
+    if not channel: return
+    embed = discord.Embed(description=content, color=discord.Color.blue(), timestamp=datetime.now())
+    try:
         await channel.send(embed=embed)
+    except (discord.NotFound, discord.Forbidden, discord.HTTPException) as e:
+        print(f"[send_log] Could not send to log channel {channel_id} in '{guild.name}': {e}")
 
 music_manager.send_log = send_log
 
@@ -945,6 +1069,350 @@ def format_ts(timestamp, style="f"):
 def is_user_whitelisted(guild_id, user_id):
     g_data = get_guild_data(guild_id)
     return str(user_id) in g_data.get("whitelist", [])
+
+def serialize_channel_overwrites(channel):
+    overwrites = []
+    for target, overwrite in channel.overwrites.items():
+        allow, deny = overwrite.pair()
+        overwrites.append({
+            "type": "role" if isinstance(target, discord.Role) else "member",
+            "id": target.id,
+            "allow": allow.value,
+            "deny": deny.value,
+        })
+    return overwrites
+
+def build_overwrites(guild, overwrite_list, id_map):
+    result = {}
+    for ow in overwrite_list:
+        target_id = id_map.get(ow["id"], ow["id"])
+        target = guild.get_role(target_id) if ow["type"] == "role" else guild.get_member(target_id)
+        if not target:
+            continue
+        allow = discord.Permissions(ow["allow"])
+        deny = discord.Permissions(ow["deny"])
+        result[target] = discord.PermissionOverwrite.from_pair(allow, deny)
+    return result
+
+def snapshot_guild_state(guild):
+    """Capture roles/channels well enough to recreate them after a nuke wipes the server."""
+    roles = []
+    for role in guild.roles:
+        if role.is_default() or role.managed:
+            continue
+        roles.append({
+            "id": role.id,
+            "name": role.name,
+            "permissions": role.permissions.value,
+            "color": role.color.value,
+            "hoist": role.hoist,
+            "mentionable": role.mentionable,
+            "position": role.position,
+        })
+
+    channels = []
+    for channel in guild.channels:
+        channels.append({
+            "id": channel.id,
+            "name": channel.name,
+            "type": str(channel.type),
+            "category_id": channel.category_id,
+            "position": channel.position,
+            "overwrites": serialize_channel_overwrites(channel),
+            "topic": getattr(channel, "topic", None),
+            "nsfw": getattr(channel, "nsfw", False),
+            "slowmode_delay": getattr(channel, "slowmode_delay", 0),
+            "bitrate": getattr(channel, "bitrate", None),
+            "user_limit": getattr(channel, "user_limit", None),
+        })
+
+    g_data = get_guild_data(guild.id)
+    g_data["nuke_snapshot"] = {
+        "roles": roles,
+        "channels": channels,
+        "snapshot_at": now_timestamp(),
+    }
+    save_data(bot_data)
+
+def remap_guild_config(g_data, id_map):
+    """After recreating roles/channels with new ids, repoint every setting that stored the old id."""
+    if not id_map:
+        return
+
+    config = g_data.get("config", {})
+    config_id_fields = [
+        "log_channel_id", "welcome_channel_id", "goodbye_channel_id", "verify_role_id",
+        "auto_role_id", "announcement_channel_id", "ticket_category_id", "staff_role_id",
+        "suggestion_channel_id", "booster_channel_id", "application_panel_channel_id",
+        "application_review_channel_id", "application_role_id",
+    ]
+    for field in config_id_fields:
+        old_id = config.get(field)
+        if old_id and old_id in id_map and id_map[old_id] != old_id:
+            config[field] = id_map[old_id]
+
+    for level_key, role_id in list(g_data.get("rank_roles", {}).items()):
+        if role_id in id_map and id_map[role_id] != role_id:
+            g_data["rank_roles"][level_key] = id_map[role_id]
+
+    lockdown_channels = g_data.get("lockdown_state", {}).get("channels", {})
+    if lockdown_channels:
+        g_data["lockdown_state"]["channels"] = {
+            str(id_map.get(int(cid), int(cid))): value for cid, value in lockdown_channels.items()
+        }
+
+    temp_voice = g_data.get("temp_voice_channels", {})
+    if temp_voice:
+        remapped = {}
+        for cid, value in temp_voice.items():
+            if isinstance(value, dict) and value.get("source_channel_id") in id_map:
+                value["source_channel_id"] = id_map[value["source_channel_id"]]
+            remapped[str(id_map.get(int(cid), int(cid)))] = value
+        g_data["temp_voice_channels"] = remapped
+
+    sticky = g_data.get("sticky_messages", {})
+    if sticky:
+        g_data["sticky_messages"] = {
+            str(id_map.get(int(cid), int(cid))): value for cid, value in sticky.items()
+        }
+
+async def auto_restore_from_snapshot(guild, reason="Anti-Nuke auto-restore"):
+    """Recreate any roles/channels missing since the last snapshot and repoint bot config to the new ids."""
+    g_data = get_guild_data(guild.id)
+    snapshot = g_data.get("nuke_snapshot") or {}
+    snap_roles = snapshot.get("roles", [])
+    snap_channels = snapshot.get("channels", [])
+    if not snap_roles and not snap_channels:
+        return None
+
+    id_map = {}
+    recreated_roles = 0
+    recreated_channels = 0
+
+    for r_data in sorted(snap_roles, key=lambda r: r["position"]):
+        existing = guild.get_role(r_data["id"])
+        if existing:
+            id_map[r_data["id"]] = existing.id
+            continue
+        try:
+            new_role = await guild.create_role(
+                name=r_data["name"],
+                permissions=discord.Permissions(r_data["permissions"]),
+                color=discord.Color(r_data["color"]),
+                hoist=r_data["hoist"],
+                mentionable=r_data["mentionable"],
+                reason=reason,
+            )
+            id_map[r_data["id"]] = new_role.id
+            recreated_roles += 1
+        except Exception as e:
+            print(f"[anti-nuke] Failed to recreate role '{r_data['name']}': {e}")
+
+    for r_data in snap_roles:
+        role_obj = guild.get_role(id_map.get(r_data["id"]))
+        if role_obj:
+            try:
+                await role_obj.edit(position=r_data["position"], reason=reason)
+            except Exception:
+                pass
+
+    categories = sorted((c for c in snap_channels if c["type"] == "category"), key=lambda c: c["position"])
+    others = sorted((c for c in snap_channels if c["type"] != "category"), key=lambda c: c["position"])
+
+    for c_data in categories:
+        existing = guild.get_channel(c_data["id"])
+        if existing:
+            id_map[c_data["id"]] = existing.id
+            continue
+        try:
+            new_cat = await guild.create_category(
+                name=c_data["name"],
+                overwrites=build_overwrites(guild, c_data["overwrites"], id_map),
+                reason=reason,
+            )
+            id_map[c_data["id"]] = new_cat.id
+            recreated_channels += 1
+        except Exception as e:
+            print(f"[anti-nuke] Failed to recreate category '{c_data['name']}': {e}")
+
+    for c_data in others:
+        existing = guild.get_channel(c_data["id"])
+        if existing:
+            id_map[c_data["id"]] = existing.id
+            continue
+        ctype = c_data["type"]
+        overwrites = build_overwrites(guild, c_data["overwrites"], id_map)
+        category_obj = guild.get_channel(id_map.get(c_data["category_id"], c_data["category_id"])) if c_data["category_id"] else None
+        try:
+            if "text" in ctype or "news" in ctype:
+                new_ch = await guild.create_text_channel(
+                    name=c_data["name"], category=category_obj, overwrites=overwrites,
+                    topic=c_data.get("topic"), nsfw=c_data.get("nsfw", False),
+                    slowmode_delay=c_data.get("slowmode_delay") or 0, reason=reason,
+                )
+            elif "voice" in ctype:
+                new_ch = await guild.create_voice_channel(
+                    name=c_data["name"], category=category_obj, overwrites=overwrites,
+                    bitrate=c_data.get("bitrate") or 64000, user_limit=c_data.get("user_limit") or 0, reason=reason,
+                )
+            elif "stage" in ctype:
+                new_ch = await guild.create_stage_channel(
+                    name=c_data["name"], category=category_obj, overwrites=overwrites, reason=reason,
+                )
+            elif "forum" in ctype and hasattr(guild, "create_forum_channel"):
+                new_ch = await guild.create_forum_channel(
+                    name=c_data["name"], category=category_obj, overwrites=overwrites, reason=reason,
+                )
+            else:
+                continue
+            id_map[c_data["id"]] = new_ch.id
+            recreated_channels += 1
+        except Exception as e:
+            print(f"[anti-nuke] Failed to recreate channel '{c_data['name']}': {e}")
+
+    for c_data in categories + others:
+        channel_obj = guild.get_channel(id_map.get(c_data["id"]))
+        if channel_obj:
+            try:
+                await channel_obj.edit(position=c_data["position"], reason=reason)
+            except Exception:
+                pass
+
+    remap_guild_config(g_data, id_map)
+    save_data(bot_data)
+    snapshot_guild_state(guild)
+
+    return {"roles": recreated_roles, "channels": recreated_channels}
+
+async def cleanup_nuker_channels(guild, member):
+    """Delete the junk channels a flagged nuker created, instead of leaving them behind."""
+    creations = recent_channel_creations.pop(member.id, [])
+    if not creations:
+        return 0
+
+    cutoff = now_timestamp() - RECENT_CREATION_RETENTION_SECONDS
+    deleted = 0
+    for channel_id, created_at in creations:
+        if created_at < cutoff:
+            continue
+        channel = guild.get_channel(channel_id)
+        if not channel:
+            continue
+        try:
+            await channel.delete(reason=f"Anti-Nuke: removing channel created by {member}")
+            deleted += 1
+        except Exception as e:
+            print(f"[anti-nuke] Failed to delete junk channel '{channel.name}': {e}")
+    return deleted
+
+async def punish_nuker(guild, member, reason):
+    """Strip every removable role and timeout a member caught performing nuke-like actions."""
+    if not member or not guild or member.id == bot.user.id:
+        return
+    if is_user_whitelisted(guild.id, member.id):
+        return
+
+    try:
+        removable_roles = [
+            r for r in member.roles
+            if r != guild.default_role and r < guild.me.top_role
+        ]
+        if removable_roles:
+            await member.remove_roles(*removable_roles, reason=reason)
+    except Exception as e:
+        print(f"[anti-nuke] Failed to strip roles from {member}: {e}")
+
+    try:
+        await member.timeout(timeout_until(NUKE_TIMEOUT_MINUTES), reason=reason)
+    except Exception as e:
+        print(f"[anti-nuke] Failed to timeout {member}: {e}")
+
+    add_mod_heat_action(guild.id, member.id, "Anti-Nuke", 100, bot.user, reason)
+
+    deleted_junk_channels = 0
+    try:
+        deleted_junk_channels = await cleanup_nuker_channels(guild, member)
+    except Exception as e:
+        print(f"[anti-nuke] Failed to clean up channels created by {member}: {e}")
+
+    restore_summary = None
+    if guild.id not in guilds_restoring:
+        guilds_restoring.add(guild.id)
+        try:
+            restore_summary = await auto_restore_from_snapshot(guild, reason=f"Auto-restore after: {reason}")
+        except Exception as e:
+            print(f"[anti-nuke] Auto-restore failed: {e}")
+        finally:
+            guilds_restoring.discard(guild.id)
+
+    restore_text = " | No prior snapshot to restore from."
+    if restore_summary:
+        restore_text = (
+            f" | Restored {restore_summary['roles']} role(s) and {restore_summary['channels']} "
+            f"channel(s) from the last snapshot, and repointed bot config to the new ids."
+        )
+
+    junk_text = f" | Deleted {deleted_junk_channels} junk channel(s) created by the nuker." if deleted_junk_channels else ""
+
+    await send_log(
+        guild,
+        f"🚨 **ANTI-NUKE TRIGGERED** | User: {member} ({member.id}) | Reason: {reason} | "
+        f"Action: Roles stripped + timed out.{junk_text}{restore_text}"
+    )
+
+async def register_nuke_action(guild, executor, heat_store, label):
+    """Record a destructive audit-log action by `executor` and punish on burst detection."""
+    if not executor or executor.id == bot.user.id:
+        return
+    if executor.id == guild.owner_id:
+        return
+    if is_user_whitelisted(guild.id, executor.id):
+        return
+
+    member = guild.get_member(executor.id) or executor
+    heat = heat_store[executor.id]
+    heat.append(datetime.now(timezone.utc))
+    if len(heat) >= NUKE_ACTION_THRESHOLD and (heat[-1] - heat[0]).total_seconds() < NUKE_ACTION_WINDOW_SECONDS:
+        heat.clear()
+        await punish_nuker(guild, member, f"Anti-Nuke: {label} detected")
+
+async def is_recent_audit_action(guild, action, target_id, max_age_seconds=15):
+    """Yield the audit-log entry's executor for a recent action against target_id, else None."""
+    try:
+        async for entry in guild.audit_logs(limit=5, action=action):
+            if target_id is not None and (not entry.target or entry.target.id != target_id):
+                continue
+            age = (datetime.now(timezone.utc) - entry.created_at).total_seconds()
+            if age > max_age_seconds:
+                return None
+            return entry.user
+    except Exception:
+        return None
+    return None
+
+async def handle_compromised_account(guild, member, matched_entries):
+    """A member posted the same message into several channels in quick succession -
+    treat this as a hijacked/compromised account: purge the messages and timeout."""
+    for _, _, _, msg in matched_entries:
+        try:
+            await msg.delete()
+        except Exception:
+            pass
+
+    reason = "Anti-Nuke: Possible compromised account - identical message spammed across channels"
+    try:
+        await member.timeout(timeout_until(COMPROMISED_ACCOUNT_TIMEOUT_MINUTES), reason=reason)
+    except Exception as e:
+        print(f"[anti-nuke] Failed to timeout compromised account {member}: {e}")
+
+    add_mod_heat_action(guild.id, member.id, "Anti-Nuke", 80, bot.user, reason)
+    distinct_channels = len({e[0] for e in matched_entries})
+    await send_log(
+        guild,
+        f"🚨 **COMPROMISED ACCOUNT DETECTED** | User: {member} ({member.id}) | "
+        f"Same message sent across {distinct_channels} channels | "
+        f"Action: Messages purged + timed out for 2 hours."
+    )
 
 def add_user_to_whitelist(g_data, user_id):
     uid = str(user_id)
@@ -1434,6 +1902,7 @@ rank_role_group = app_commands.Group(name="rank-role", description="Manage rank 
 mod_heat_group = app_commands.Group(name="mod-heat", description="View/reset moderation heat")
 lockdown_group = app_commands.Group(name="lockdown", description="Start or end lockdown")
 ghost_activity_group = app_commands.Group(name="ghost-activity", description="Ghost activity tools")
+antinuke_group = app_commands.Group(name="antinuke", description="Anti-nuke snapshot/restore tools")
 
 @whitelist_group.command(name="add", description="Add a user to whitelist")
 async def whitelist_add(interaction: discord.Interaction, member: discord.Member):
@@ -1753,11 +2222,62 @@ async def ghost_activity_clear(interaction: discord.Interaction, member: discord
     await send_log(interaction.guild, f"GHOST ACTIVITY CLEAR | User: {member} | By: {interaction.user}")
     await safe_interaction_send(interaction, f"Ghost activity flag dismissed for {member.mention} until they message again.", ephemeral=True)
 
+@antinuke_group.command(name="snapshot", description="Force an immediate anti-nuke snapshot of roles/channels")
+async def antinuke_snapshot(interaction: discord.Interaction):
+    if not is_admin(interaction):
+        await safe_interaction_send(interaction, "Only admins can manage anti-nuke snapshots.", ephemeral=True)
+        return
+    snapshot_guild_state(interaction.guild)
+    await safe_interaction_send(interaction, "Snapshot taken. This is what /antinuke restore will rebuild from if the server gets nuked.", ephemeral=True)
+
+@antinuke_group.command(name="status", description="Show the last anti-nuke snapshot for this server")
+async def antinuke_status(interaction: discord.Interaction):
+    if not is_staff(interaction):
+        await safe_interaction_send(interaction, "You need staff permissions.", ephemeral=True)
+        return
+    g_data = get_guild_data(interaction.guild_id)
+    snapshot = g_data.get("nuke_snapshot") or {}
+    snapshot_at = snapshot.get("snapshot_at")
+    embed = discord.Embed(title="Anti-Nuke Snapshot Status", color=discord.Color.blurple())
+    embed.add_field(name="Last Snapshot", value=format_ts(snapshot_at, "f") if snapshot_at else "Never", inline=False)
+    embed.add_field(name="Roles Captured", value=str(len(snapshot.get("roles", []))), inline=True)
+    embed.add_field(name="Channels Captured", value=str(len(snapshot.get("channels", []))), inline=True)
+    embed.add_field(name="Auto-Snapshot Interval", value=f"{SNAPSHOT_INTERVAL_MINUTES}m", inline=True)
+    await safe_interaction_send(interaction, embed=embed, ephemeral=True)
+
+@antinuke_group.command(name="restore", description="Manually rebuild missing roles/channels from the last snapshot")
+async def antinuke_restore(interaction: discord.Interaction):
+    if not is_admin(interaction):
+        await safe_interaction_send(interaction, "Only admins can trigger an anti-nuke restore.", ephemeral=True)
+        return
+    if interaction.guild.id in guilds_restoring:
+        await safe_interaction_send(interaction, "A restore is already in progress for this server.", ephemeral=True)
+        return
+
+    await safe_interaction_defer(interaction, ephemeral=True)
+    guilds_restoring.add(interaction.guild.id)
+    try:
+        summary = await auto_restore_from_snapshot(interaction.guild, reason=f"Manual restore by {interaction.user}")
+    finally:
+        guilds_restoring.discard(interaction.guild.id)
+
+    if not summary:
+        await safe_interaction_send(interaction, "No snapshot found to restore from. Run `/antinuke snapshot` first.", ephemeral=True)
+        return
+
+    await send_log(interaction.guild, f"ANTI-NUKE MANUAL RESTORE | By: {interaction.user} | Recreated {summary['roles']} role(s), {summary['channels']} channel(s)")
+    await safe_interaction_send(
+        interaction,
+        f"Restore complete. Recreated {summary['roles']} role(s) and {summary['channels']} channel(s), and repointed bot config to the new ids.",
+        ephemeral=True
+    )
+
 bot.tree.add_command(whitelist_group)
 bot.tree.add_command(rank_role_group)
 bot.tree.add_command(mod_heat_group)
 bot.tree.add_command(lockdown_group)
 bot.tree.add_command(ghost_activity_group)
+bot.tree.add_command(antinuke_group)
 
 @bot.tree.command(name="setup", description="Setup bot channels and roles")
 @app_commands.describe(
@@ -1773,17 +2293,17 @@ bot.tree.add_command(ghost_activity_group)
     application_role="Role granted when an application is approved"
 )
 async def setup(interaction: discord.Interaction, 
-                logs: discord.TextChannel = None, 
-                welcome: discord.TextChannel = None, 
-                goodbye: discord.TextChannel = None,
+                logs: discord.abc.GuildChannel = None, 
+                welcome: discord.abc.GuildChannel = None, 
+                goodbye: discord.abc.GuildChannel = None,
                 verify_role: discord.Role = None,
                 auto_role: discord.Role = None,
                 ticket_category: discord.CategoryChannel = None,
                 staff_role: discord.Role = None,
-                suggestion_channel: discord.TextChannel = None,
-                booster_channel: discord.TextChannel = None,
-                application_panel_channel: discord.TextChannel = None,
-                application_review_channel: discord.TextChannel = None,
+                suggestion_channel: discord.abc.GuildChannel = None,
+                booster_channel: discord.abc.GuildChannel = None,
+                application_panel_channel: discord.abc.GuildChannel = None,
+                application_review_channel: discord.abc.GuildChannel = None,
                 application_role: discord.Role = None,
                 welcome_msg: str = None,
                 welcome_dm: str = None,
@@ -1792,6 +2312,7 @@ async def setup(interaction: discord.Interaction,
                 welcome_footer: str = None,
                 welcome_image: str = None):
     
+    await safe_interaction_defer(interaction, ephemeral=True)
     if not is_staff(interaction):
         await safe_interaction_send(interaction, "You need 'Manage Server', 'Administrator', or the Staff Role.", ephemeral=True)
         return
@@ -2044,7 +2565,8 @@ async def suggest(interaction: discord.Interaction, suggestion: str):
         await safe_interaction_send(interaction, "Suggestion channel not found.", ephemeral=True)
 
 @bot.tree.command(name="schedule_announcement", description="Schedule an announcement (HH:MM 24h format)")
-async def schedule_announcement(interaction: discord.Interaction, time: str, message: str, channel: discord.TextChannel = None):
+async def schedule_announcement(interaction: discord.Interaction, time: str, message: str, channel: discord.abc.GuildChannel = None):
+    await safe_interaction_defer(interaction, ephemeral=True)
     try:
         datetime.strptime(time, "%H:%M")
     except ValueError:
@@ -2236,7 +2758,10 @@ async def auto_announcement():
             if ann['time'] == current_time and not ann.get('sent', False):
                 channel = bot.get_channel(ann['channel_id'])
                 if channel:
-                    await channel.send(ann['message'])
+                    try:
+                        await channel.send(ann['message'])
+                    except Exception as e:
+                        print(f"Auto-announcement failed: {e}")
                     ann['sent'] = True 
                     to_remove.append(i)
         
@@ -2260,7 +2785,10 @@ async def check_timers():
                     msg = timer['message']
                     if timer['mention']:
                         msg = f"{timer['mention']} {msg}"
-                    await channel.send(msg)
+                    try:
+                        await channel.send(msg)
+                    except Exception as e:
+                        print(f"Timer message failed: {e}")
                 to_remove.append(i)
         
         if to_remove:
@@ -2457,7 +2985,10 @@ async def check_auto_messages():
             if now - am['last_sent'] >= interval_sec:
                 channel = bot.get_channel(am['channel_id'])
                 if channel:
-                    await channel.send(am['message'])
+                    try:
+                        await channel.send(am['message'])
+                    except Exception as e:
+                        print(f"Auto-message failed: {e}")
                     am['last_sent'] = now
         save_data(bot_data)
 
@@ -2484,6 +3015,14 @@ async def daily_ghost_activity_scan():
         flagged_users = get_ghost_activity_flags(guild, g_data)
         if flagged_users:
             await post_ghost_activity_report(guild, flagged_users, automated=True)
+
+@tasks.loop(minutes=SNAPSHOT_INTERVAL_MINUTES)
+async def periodic_nuke_snapshot():
+    for guild in bot.guilds:
+        try:
+            snapshot_guild_state(guild)
+        except Exception as e:
+            print(f"[anti-nuke] Failed to snapshot guild '{guild.name}': {e}")
 
 # --- Music System ---
 if MUSIC_ENABLED:

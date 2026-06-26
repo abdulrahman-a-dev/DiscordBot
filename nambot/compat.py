@@ -10,11 +10,19 @@ class TreeCompat:
     def command(self, *args, **kwargs):
         return self.bot.slash_command(*args, **kwargs)
 
-    async def sync(self, *args, **kwargs):
+    async def sync(self, *args, guild_ids=None, **kwargs):
         sync_kwargs = {"method": "bulk"}
-        debug_guilds = getattr(self.bot, "debug_guilds", None) or []
-        if debug_guilds:
-            sync_kwargs["guild_ids"] = debug_guilds
+        if guild_ids is not None:
+            sync_kwargs["guild_ids"] = guild_ids
+        else:
+            debug_guilds = getattr(self.bot, "debug_guilds", None) or []
+            if debug_guilds:
+                sync_kwargs["guild_ids"] = debug_guilds
+        
+        # Keep compatibility with extra kwargs
+        for k, v in kwargs.items():
+            sync_kwargs[k] = v
+
         try:
             await asyncio.wait_for(self.bot.sync_commands(**sync_kwargs), timeout=90)
         except asyncio.TimeoutError as exc:
